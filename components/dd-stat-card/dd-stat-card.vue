@@ -29,7 +29,7 @@ import { computed, useSlots } from 'vue'
 import DdIcon from '../dd-icon/dd-icon.vue'
 
 interface Props {
-  variant?: 'primary' | 'success' | 'warning' | 'error' | 'accent' | 'neutral'
+  variant?: 'primary' | 'success' | 'warning' | 'error' | 'accent' | 'neutral' | 'info' | 'vip'
   trend?: 'none' | 'up' | 'down'
   title?: string
   value?: string | number
@@ -170,5 +170,20 @@ function onClick(e: Event) {
 .dd-stat-card--neutral {
   background: var(--dd-gradient-neutral, #{$dd-gradient-neutral});
   border: 1px solid var(--dd-border-default, #{$dd-border-default});
+}
+
+// 新增 cyan（info 青）/ violet（vip 紫）—— 与首页 Bento 快捷入口 tint 色位对齐
+.dd-stat-card--info {
+  background: var(--dd-gradient-info, #{$dd-gradient-info});
+  &:active {
+    box-shadow: var(--dd-shadow-glow-info-lg, #{$dd-shadow-glow-info-lg});
+  }
+}
+
+.dd-stat-card--vip {
+  background: var(--dd-gradient-vip, #{$dd-gradient-vip});
+  &:active {
+    box-shadow: var(--dd-shadow-glow-vip-lg, #{$dd-shadow-glow-vip-lg});
+  }
 }
 </style>

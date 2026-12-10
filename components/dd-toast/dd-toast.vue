@@ -1,10 +1,10 @@
 <template>
   <dd-portal>
   <view class="dd-toast" :class="[`dd-toast--${toastState.position}`, { 'dd-toast--show': toastState.visible }]" :style="{ zIndex: zIndexConfig.toast }">
-    <view class="dd-toast__capsule">
+    <view class="dd-toast__capsule" :class="{ 'dd-toast__capsule--text': !showIcon }">
       <view v-if="showIcon" class="dd-toast__icon">
         <view v-if="toastState.type === 'loading'" class="dd-toast__spinner"></view>
-        <dd-icon v-else :name="iconName" class="dd-toast__icon-text" :class="`dd-toast__icon-text--${toastState.type}`" />
+        <dd-icon v-else :name="iconName" :color="iconColor" class="dd-toast__icon-text" />
       </view>
       <text v-if="toastState.message" class="dd-toast__msg">{{ toastState.message }}</text>
     </view>
@@ -95,6 +95,16 @@ const iconName = computed(() => {
   }
   return map[toastState.type] || ''
 })
+
+// dd-icon 默认把 color: inherit 写成行内样式，必须通过 color 属性传语义色，否则 class 里的颜色会被覆盖
+const iconColor = computed(() => {
+  const map: Record<string, string> = {
+    success: 'var(--dd-success-400)',
+    error: 'var(--dd-error-400)',
+    warning: 'var(--dd-warning-400)',
+  }
+  return map[toastState.type] || 'inherit'
+})
 </script>
 
 <style lang="scss" scoped>
@@ -143,14 +153,25 @@ const iconName = computed(() => {
 
   &__capsule {
     max-width: 70vw;
-    min-width: 200rpx;
-    @include dd-glass;
-    border-radius: $dd-radius-full;
-    padding: $dd-space-3 $dd-space-5;
+    min-width: 220rpx;
+    box-sizing: border-box;
+    padding: $dd-space-4;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: $dd-space-2;
+    // toast 始终使用深色遮罩底，避免浅色主题下 white 文字落在白色毛玻璃上看不清
+    background: var(--dd-glass-bg-strong, #{$dd-glass-bg-strong});
+    border: 1px solid var(--dd-glass-border, #{$dd-glass-border});
+    border-radius: $dd-radius-xl;
+    box-shadow: var(--dd-shadow-2, #{$dd-shadow-2});
+
+    &--text {
+      min-width: 0;
+      flex-direction: row;
+      padding: $dd-space-3 $dd-space-4;
+      border-radius: $dd-radius-full;
+    }
   }
 
   &__icon {
@@ -158,27 +179,14 @@ const iconName = computed(() => {
   }
 
   &__icon-text {
-    font-size: 64rpx;
+    font-size: $dd-size-icon-lg;
     line-height: 1;
-    font-weight: 700;
-
-    &--success {
-      color: var(--dd-success-400, #{$dd-success-400});
-    }
-
-    &--error {
-      color: var(--dd-error-400, #{$dd-error-400});
-    }
-
-    &--warning {
-      color: var(--dd-warning-400, #{$dd-warning-400});
-    }
   }
 
   &__spinner {
-    width: $dd-size-icon-xl;
-    height: $dd-size-icon-xl;
-    border: 6rpx solid var(--dd-border-default, #{$dd-border-default});
+    width: $dd-size-icon-lg;
+    height: $dd-size-icon-lg;
+    border: 4rpx solid rgba(255, 255, 255, 0.24);
     border-top-color: var(--dd-primary-400, #{$dd-primary-400});
     border-radius: 50%;
     animation: dd-toast-spin 0.8s linear infinite;

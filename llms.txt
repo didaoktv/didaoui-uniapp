@@ -71,7 +71,7 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 
 ### 布局/卡片/业务 (13)
 
-- [dd-card](components/dd-card/dd-card.vue): 通用卡片容器
+- [dd-card](components/dd-card/dd-card.vue): 通用卡片容器。variant vertical/horizontal/compact、padding none/sm/md/lg/数字、active+activeGlow(gold/blue/success/warning/error/info/vip 发光)、hover/hoverable、full 通栏、disabled、index 列表索引透传、customStyle/customClass；emit click、head-click/body-click/foot-click({index,event})
 - [dd-room-card](components/dd-room-card/dd-room-card.vue): KTV 房态卡。view grid/list、status occupied/idle/reserved、type vip/standard/theme、roomNo/roomName/capacity/time；emit click({roomNo, status})
 - [dd-goods-card](components/dd-goods-card/dd-goods-card.vue): 商品卡（下单页）。layout horizontal/vertical、size sm/md/xs（sm 横向=购物车行 96rpx 紧凑图不渲染 desc，sm 竖向=一行三列宫格，xs 竖向=一行四列订单卡缩略图无底色阴影且价格用 dd-price xs 档）、thumb/title/desc/price/originPrice/tag/num/disabled；价格在左数量在右，价格经 dd-price 渲染、tag 金色角标；emit click；thumb/default/bottom/price/price-right 插槽（price 可整块替换价格位，如赠品改「赠送」标签）
 - [dd-feature-grid](components/dd-feature-grid/dd-feature-grid.vue): 功能宫格（工作台九宫格）。items、columns(默认4)、variant circle/squircle、labelKey/iconKey/colorKey 字段映射；emit item-click({item, index})
@@ -89,7 +89,7 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 ### 数据展示 (25)
 
 - [dd-tag](components/dd-tag/dd-tag.vue): 标签。type filled/outlined/dot、variant primary/accent/success/warning/error/info/default、size/round/closable/bgColor/color
-- [dd-stat-card](components/dd-stat-card/dd-stat-card.vue): 统计卡。variant 6 语义色、trend up/down/none、title/value/prefix/trendValue；emit click
+- [dd-stat-card](components/dd-stat-card/dd-stat-card.vue): 统计卡。variant 8 语义色（primary/success/warning/error/accent/neutral/info/vip）、trend up/down/none、title/value/prefix/trendValue；emit click
 - [dd-champion-card](components/dd-champion-card/dd-champion-card.vue): 冠军榜卡（金银铜固定配色）。variant podium/horizontal/list、rank/name/score/avatar；emit click({rank})
 - [dd-avatar](components/dd-avatar/dd-avatar.vue) / [dd-avatar-group](components/dd-avatar-group/dd-avatar-group.vue): 头像/头像组
 - [dd-badge](components/dd-badge/dd-badge.vue): 徽标
