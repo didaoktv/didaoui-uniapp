@@ -160,9 +160,13 @@ const iconColor = computed(() => {
     flex-direction: column;
     align-items: center;
     gap: $dd-space-2;
-    // toast 始终使用深色遮罩底，避免浅色主题下 white 文字落在白色毛玻璃上看不清
-    background: var(--dd-glass-bg-strong, #{$dd-glass-bg-strong});
-    border: 1px solid var(--dd-glass-border, #{$dd-glass-border});
+    // toast 固定使用深色玻璃底（不随明暗主题翻转，避免浅色主题下白字白底看不清）
+    background: $dd-glass-bg;
+    border: 1px solid $dd-glass-border;
+    /* #ifdef H5 */
+    backdrop-filter: blur($dd-glass-blur) saturate(160%);
+    -webkit-backdrop-filter: blur($dd-glass-blur) saturate(160%);
+    /* #endif */
     border-radius: $dd-radius-xl;
     box-shadow: var(--dd-shadow-2, #{$dd-shadow-2});
 
