@@ -160,15 +160,17 @@ const iconColor = computed(() => {
     flex-direction: column;
     align-items: center;
     gap: $dd-space-2;
-    // toast 固定使用深色玻璃底（不随明暗主题翻转，避免浅色主题下白字白底看不清）
-    background: $dd-glass-bg;
-    border: 1px solid $dd-glass-border;
+    // 跟随明暗主题的毛玻璃：浅色主题为白色玻璃 + 深色文字，深色主题为深色玻璃 + 浅色文字
+    // 浅色下白玻璃叠白底没有可模糊的内容，必须靠「粗一档描边 + 阴影」画出边界，
+    // 所以背景用 strong 档（0.85）、描边用 border-strong（浅色 12% 黑 / 深色 12% 白）
+    background: var(--dd-glass-bg-strong, #{$dd-glass-bg-strong});
+    border: 1px solid var(--dd-border-strong, #{$dd-border-strong});
     /* #ifdef H5 */
     backdrop-filter: blur($dd-glass-blur) saturate(160%);
     -webkit-backdrop-filter: blur($dd-glass-blur) saturate(160%);
     /* #endif */
     border-radius: $dd-radius-xl;
-    box-shadow: var(--dd-shadow-2, #{$dd-shadow-2});
+    box-shadow: var(--dd-shadow-3, #{$dd-shadow-3});
 
     &--text {
       min-width: 0;
@@ -190,14 +192,14 @@ const iconColor = computed(() => {
   &__spinner {
     width: $dd-size-icon-lg;
     height: $dd-size-icon-lg;
-    border: 4rpx solid rgba(255, 255, 255, 0.24);
+    border: 4rpx solid var(--dd-border-default, #{$dd-border-default});
     border-top-color: var(--dd-primary-400, #{$dd-primary-400});
     border-radius: 50%;
     animation: dd-toast-spin 0.8s linear infinite;
   }
 
   &__msg {
-    color: $dd-color-white;
+    color: var(--dd-text-primary, #{$dd-text-primary});
     font-size: $dd-font-size-body;
     line-height: 1.4;
     text-align: center;
