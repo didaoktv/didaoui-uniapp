@@ -583,3 +583,34 @@ function getPenaltyScore(modules: boolean[][], isFunction: boolean[][], size: nu
   }
   return score
 }
+
+// ============================================================
+// 订阅消息（uni.requestSubscribeMessage 轻封装，仅小程序端可用）
+// 用法：const { accepted } = await requestSubscribeMessage(['tmplId1', 'tmplId2'])
+// accepted=true 表示所有模板均已同意；逐模板结果见 result
+// ============================================================
+export interface SubscribeMessageResult {
+  result: Record<string, 'accept' | 'reject' | 'ban' | 'filter'>
+  accepted: boolean
+  errMsg?: string
+}
+
+export function requestSubscribeMessage(tmplIds: string[]): Promise<SubscribeMessageResult> {
+  // ponytail: 非小程序端直接返回 fail 结果，省得业务端各处判端
+  // #ifndef MP
+  return Promise.resolve({ result: {}, accepted: false, errMsg: '仅小程序端支持订阅消息' })
+  // #endif
+  // #ifdef MP
+  return new Promise((resolve) => {
+    ;(uni as any).requestSubscribeMessage({
+      tmplIds,
+      success: (res: any) => {
+        const { errMsg: _errMsg, ...result } = res
+        const accepted = tmplIds.every((id) => result[id] === 'accept')
+        resolve({ result, accepted })
+      },
+      fail: (err: any) => resolve({ result: {}, accepted: false, errMsg: err?.errMsg }),
+    })
+  })
+  // #endif
+}

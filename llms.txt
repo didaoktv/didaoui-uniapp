@@ -4,7 +4,7 @@
 
 ## 事实源（信息冲突时以此为准）
 
-- [index.ts](index.ts): 组件注册与导出的唯一事实源，102 个组件按分类注释归组；新增/删除组件必须同步此文件
+- [index.ts](index.ts): 组件注册与导出的唯一事实源，103 个组件按分类注释归组；新增/删除组件必须同步此文件
 - [AGENTS.md](AGENTS.md): 编码守则——目录结构、BEM、`var(--dd-x, #{$dd-x})` 主题消费形式、多端条件编译、type-check 与发布红线
 - [README.md](README.md): 面向使用者的安装说明、三层主题机制、设计规范
 - [scss/_variables.scss](scss/_variables.scss): 全量 `$dd-*` 设计 token（`!default`，消费者可编译期覆盖）
@@ -18,7 +18,7 @@
 ```ts
 // main.ts —— 两端（uniapp-staff/customer）已统一此接法
 import ui from '@didaoktv/didaoui-uniapp'
-app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
+app.use(ui) // 103 个 dd-* 全局注册，模板直接写 <dd-xxx>
 
 // App.vue <style> —— 运行时主题（不引入则组件用 SCSS 兜底值渲染）
 // @import '@didaoktv/didaoui-uniapp/scss/theme';
@@ -69,7 +69,7 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-dropdown-menu](components/dd-dropdown-menu/dd-dropdown-menu.vue) / [dd-dropdown-item](components/dd-dropdown-item/dd-dropdown-item.vue): 下拉筛选菜单
 - [dd-sidebar](components/dd-sidebar/dd-sidebar.vue) / [dd-sidebar-item](components/dd-sidebar-item/dd-sidebar-item.vue): 侧边栏导航（垂直一级导航；tree-select 左列同款，v-model 索引、title/dot/badge/disabled）
 
-### 布局/卡片/业务 (13)
+### 布局/卡片/业务 (14)
 
 - [dd-card](components/dd-card/dd-card.vue): 通用卡片容器。variant vertical/horizontal/compact、padding none/sm/md/lg/数字、active+activeGlow(gold/blue/success/warning/error/info/vip 发光)、hover/hoverable、full 通栏、disabled、index 列表索引透传、customStyle/customClass；emit click、head-click/body-click/foot-click({index,event})
 - [dd-room-card](components/dd-room-card/dd-room-card.vue): KTV 房态卡。view grid/list、status occupied/idle/reserved、type vip/standard/theme、roomNo/roomName/capacity/time；emit click({roomNo, status})
@@ -85,8 +85,9 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-qrcode](components/dd-qrcode/dd-qrcode.vue): canvas 二维码（内容/尺寸/前景背景色/logo；前景背景色是库内仅有的硬编码色值例外）
 - [dd-submit-bar](components/dd-submit-bar/dd-submit-bar.vue): 提交订单栏（底部固定：合计价格+提交按钮+tip 提示）。price(分)/label/currency/decimalLength/suffixLabel、buttonText/buttonType/buttonColor/loading/disabled、tip/tipIcon、textAlign、placeholder/safeAreaInsetBottom；emit submit；slots top/tip/default/button（价格区由 dd-price 渲染）
 - [dd-cart-bar](components/dd-cart-bar/dd-cart-bar.vue): 购物车栏（外卖式：入口圆钮+数量角标 → 弹出已选商品弹层）。items: DdCartItem[](id/name/image/price(分)/count/specs) 受控、v-model 弹层显隐、label/suffixLabel/tips/title/clearText/clearConfirm、buttonText/buttonType/buttonColor/loading/disabled（空车自动禁）、maxListHeight/placeholder/safeAreaInsetBottom；emit update:modelValue/change(items，减到0剔除)/submit/clear/item-click/open/close；类型 DdCartItem 从 index.ts 导出；弹层复用 dd-popup，商品行复用 dd-goods-card 小号横卡（stepper 走 price-right 插槽），清空走库内 dd-dialog 二次确认（H5 恒在弹层之上）
+- [dd-pay-sheet](components/dd-pay-sheet/dd-pay-sheet.vue): 收银台支付面板（底部弹层：金额+渠道单选+确认）。v-model 显隐、amount(分)/channels: PayChannel[]({value,label,icon?})/title/loading/confirmText、customStyle/customClass；内部默认选中首个渠道并在打开时校正；emit update:modelValue/confirm(所选渠道 value)/cancel(点遮罩)；slots header/footer；类型 PayChannel 从 index.ts 导出；弹层复用 dd-popup、金额 dd-price、按钮 dd-button
 
-### 数据展示 (25)
+### 数据展示 (26)
 
 - [dd-tag](components/dd-tag/dd-tag.vue): 标签。type filled/outlined/dot、variant primary/accent/success/warning/error/info/default、size/round/closable/bgColor/color
 - [dd-stat-card](components/dd-stat-card/dd-stat-card.vue): 统计卡。variant 8 语义色（primary/success/warning/error/accent/neutral/info/vip）、trend up/down/none、title/value/prefix/trendValue；emit click
@@ -111,6 +112,7 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-parse](components/dd-parse/dd-parse.vue): 富文本 HTML 渲染（H5 的 uni 时序问题已修为惰性初始化）
 - [dd-markdown](components/dd-markdown/dd-markdown.vue): Markdown 渲染（内置 marked.esm.mjs）
 - [dd-price](components/dd-price/dd-price.vue): 价格。rate(元,直接展示)/decimalLength(0 隐藏小数)/currency/mark/prefix/suffix、size xxs/xs/sm/md/lg、color(主色，整数/货币符/小数同色；默认 inherit)；submit-bar 内部亦用它
+- [dd-notice-bar](components/dd-notice-bar/dd-notice-bar.vue): 通告栏（横向滚动跑马灯）。text/scrollable/leftIcon/closable/speed/background/color；emit click/close
 
 ### 浮层反馈 (11)
 
@@ -124,17 +126,19 @@ app.use(ui) // 102 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-popup](components/dd-popup/dd-popup.vue): 弹出层。v-model:boolean、position top/bottom/left/right/center、round/closeable/closeIconPosition/safeAreaInsetBottom/width/height/zIndex
 - [dd-popover](components/dd-popover/dd-popover.vue) / [dd-popover-item](components/dd-popover-item/dd-popover-item.vue): 气泡弹出菜单
 
-### 交互 (5)
+### 交互 (6)
 
 - [dd-swipe-action](components/dd-swipe-action/dd-swipe-action.vue): 左滑操作（列表左滑出按钮）
 - [dd-swipe](components/dd-swipe/dd-swipe.vue) / [dd-swipe-item](components/dd-swipe-item/dd-swipe-item.vue): 轮播
 - [dd-pull-refresh](components/dd-pull-refresh/dd-pull-refresh.vue): 下拉刷新
 - [dd-loadmore](components/dd-loadmore/dd-loadmore.vue): 加载更多/列表状态（加载中/无更多）
+- [dd-virtual-list](components/dd-virtual-list/dd-virtual-list.vue): 固定行高虚拟列表。items/itemHeight(rpx)/height(rpx)/buffer；作用域插槽 {item,index}；emit scroll/scrolltolower。仅支持等高行+定高容器
 
-### 小程序专属 (2)
+### 小程序专属 (3)
 
 - [dd-capsule-button](components/dd-capsule-button/dd-capsule-button.vue): 微信胶囊按钮替代。variant default/back-only/close-only；emit back/menu
 - [dd-mini-program-navbar](components/dd-mini-program-navbar/dd-mini-program-navbar.vue): 小程序自定义导航栏（对齐原生胶囊位置）
+- [dd-safe-area](components/dd-safe-area/dd-safe-area.vue): 安全区占位。position top/bottom、background；bottom 吃 env(safe-area-inset-bottom)，top 用 JS safeAreaInsets 兜底（小程序 env(top) 常为 0）
 
 ### 画布 (5)
 

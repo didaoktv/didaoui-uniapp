@@ -1,20 +1,43 @@
 <template>
-  <view
+  <!-- 传了 openType 才渲染原生 <button>，解锁 getPhoneNumber/chooseAvatar/share/contact 等开放能力；
+       未传时仍是 <view>，现有用法零改动。H5/App 的 <button> 无开放能力，自动降级为普通按钮。
+       ponytail: 内层内容 button/view 各一份（模板无法跨元素复用片段），新增插槽请同步两处。 -->
+  <button
+    v-if="openType"
     class="dd-btn"
-    :class="[
-      `dd-btn--${type}`,
-      `dd-btn--${size}`,
-      {
-        'dd-btn--block': block,
-        'dd-btn--round': round,
-        'dd-btn--plain': plain,
-        'dd-btn--icon-right': iconPosition === 'right',
-        'dd-btn--icon-only': isIconOnly,
-        'dd-btn--loading': loading,
-        'dd-btn--disabled': disabled,
-      },
-    ]"
-    :hover-class="!disabled && !loading ? 'dd-btn--hover' : ''"
+    :class="rootClass"
+    :open-type="openType"
+    :lang="lang"
+    :session-from="sessionFrom"
+    :show-message-card="showMessageCard"
+    :send-message-title="sendMessageTitle"
+    :send-message-path="sendMessagePath"
+    :send-message-img="sendMessageImg"
+    :hover-class="hoverClass"
+    :hover-stay-time="120"
+    @click="onClick"
+    @getphonenumber="onGetPhoneNumber"
+    @chooseavatar="onChooseAvatar"
+    @getuserinfo="onGetUserInfo"
+    @contact="onContact"
+    @share="onShare"
+    @opensetting="onOpenSetting"
+    @agreeprivacyauthorization="onAgreePrivacy"
+    @error="onOpenTypeError"
+  >
+    <view v-if="loading" class="dd-btn__loading"></view>
+    <template v-else>
+      <slot v-if="$slots.icon" name="icon"></slot>
+      <dd-icon v-else-if="icon" :name="icon" class="dd-btn__icon" />
+    </template>
+    <text v-if="$slots.default" class="dd-btn__label"><slot></slot></text>
+  </button>
+
+  <view
+    v-else
+    class="dd-btn"
+    :class="rootClass"
+    :hover-class="hoverClass"
     :hover-stay-time="120"
     @click="onClick"
   >
@@ -50,6 +73,17 @@ interface Props {
   icon?: string;
   loading?: boolean;
   disabled?: boolean;
+  /** 小程序开放能力：getPhoneNumber / chooseAvatar / share / contact / feedback 等；设置后渲染原生 <button>，H5/App 降级为普通按钮 */
+  openType?: string;
+  /** 语言，openType 相关场景（如 getRealNameAuth）使用 */
+  lang?: string;
+  /** 客服会话来源，openType=contact 时生效 */
+  sessionFrom?: string;
+  /** 是否展示消息卡片，openType=contact/share 时生效 */
+  showMessageCard?: boolean;
+  sendMessageTitle?: string;
+  sendMessagePath?: string;
+  sendMessageImg?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -62,19 +96,64 @@ const props = withDefaults(defineProps<Props>(), {
   icon: "",
   loading: false,
   disabled: false,
+  openType: "",
+  lang: "",
+  sessionFrom: "",
+  showMessageCard: false,
+  sendMessageTitle: "",
+  sendMessagePath: "",
+  sendMessageImg: "",
 });
 
-const emit = defineEmits<{ (e: "click", val: Event): void }>();
+const emit = defineEmits<{
+  (e: "click", val: Event): void;
+  (e: "getphonenumber", val: any): void;
+  (e: "chooseavatar", val: any): void;
+  (e: "getuserinfo", val: any): void;
+  (e: "contact", val: any): void;
+  (e: "share", val: any): void;
+  (e: "opensetting", val: any): void;
+  (e: "agreeprivacyauthorization", val: any): void;
+  (e: "error", val: any): void;
+}>();
 
 const slots = useSlots();
 const isIconOnly = computed(
   () => !slots.default && (!!props.icon || !!slots.icon),
 );
 
+const rootClass = computed(() => [
+  `dd-btn--${props.type}`,
+  `dd-btn--${props.size}`,
+  {
+    "dd-btn--block": props.block,
+    "dd-btn--round": props.round,
+    "dd-btn--plain": props.plain,
+    "dd-btn--icon-right": props.iconPosition === "right",
+    "dd-btn--icon-only": isIconOnly.value,
+    "dd-btn--loading": props.loading,
+    "dd-btn--disabled": props.disabled,
+  },
+]);
+
+const hoverClass = computed(() =>
+  !props.disabled && !props.loading ? "dd-btn--hover" : "",
+);
+
 function onClick(e: Event) {
   if (props.disabled || props.loading) return;
   emit("click", e);
 }
+
+// 原生 <button> 开放能力事件透传（手机号 / 头像 / 用户信息 / 客服 / 分享 / 授权 / 错误）
+const onGetPhoneNumber = (e: any) => emit("getphonenumber", e);
+const onChooseAvatar = (e: any) => emit("chooseavatar", e);
+const onGetUserInfo = (e: any) => emit("getuserinfo", e);
+const onContact = (e: any) => emit("contact", e);
+const onShare = (e: any) => emit("share", e);
+const onOpenSetting = (e: any) => emit("opensetting", e);
+const onAgreePrivacy = (e: any) => emit("agreeprivacyauthorization", e);
+const onOpenTypeError = (e: any) => emit("error", e);
 </script>
 
 <style lang="scss" scoped>
@@ -85,6 +164,7 @@ function onClick(e: Event) {
   @include dd-flex-center;
   @include dd-transition(background 0.2s, box-shadow 0.2s, opacity 0.2s);
   gap: $dd-space-1;
+  margin: 0; // 原生 <button> 默认 margin:auto，抹平与 <view> 布局差异
   box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: $dd-radius-md;
@@ -96,6 +176,11 @@ function onClick(e: Event) {
   font-size: $dd-font-size-body;
   font-weight: 600;
   line-height: 1;
+
+  // 原生 <button> 兜底：抹掉小程序默认的 ::after 1px 边框，视觉全交给 dd-btn--* 类
+  &::after {
+    border: none;
+  }
 
   &__icon {
     font-size: $dd-font-size-h4;

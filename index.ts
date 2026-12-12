@@ -43,7 +43,7 @@ import DdDropdownItem from './components/dd-dropdown-item/dd-dropdown-item.vue'
 import DdSidebar from './components/dd-sidebar/dd-sidebar.vue'
 import DdSidebarItem from './components/dd-sidebar-item/dd-sidebar-item.vue'
 
-// === Layout (14) ===
+// === Layout (15) ===
 import DdCard from './components/dd-card/dd-card.vue'
 import DdRoomCard from './components/dd-room-card/dd-room-card.vue'
 import DdGoodsCard from './components/dd-goods-card/dd-goods-card.vue'
@@ -58,8 +58,9 @@ import DdWeekGrid from './components/dd-week-grid/dd-week-grid.vue'
 import DdQrcode from './components/dd-qrcode/dd-qrcode.vue'
 import DdSubmitBar from './components/dd-submit-bar/dd-submit-bar.vue'
 import DdCartBar from './components/dd-cart-bar/dd-cart-bar.vue'
+import DdPaySheet from './components/dd-pay-sheet/dd-pay-sheet.vue'
 
-// === Display (26) ===
+// === Display (27) ===
 import DdTag from './components/dd-tag/dd-tag.vue'
 import DdStatCard from './components/dd-stat-card/dd-stat-card.vue'
 import DdChampionCard from './components/dd-champion-card/dd-champion-card.vue'
@@ -86,6 +87,7 @@ import DdCoupon from './components/dd-coupon/dd-coupon.vue'
 import DdParse from './components/dd-parse/dd-parse.vue'
 import DdMarkdown from './components/dd-markdown/dd-markdown.vue'
 import DdPrice from './components/dd-price/dd-price.vue'
+import DdNoticeBar from './components/dd-notice-bar/dd-notice-bar.vue'
 
 // === Overlay (11) ===
 import DdPortal from './components/dd-portal/dd-portal.vue'
@@ -100,16 +102,18 @@ import DdPopup from './components/dd-popup/dd-popup.vue'
 import DdPopover from './components/dd-popover/dd-popover.vue'
 import DdPopoverItem from './components/dd-popover-item/dd-popover-item.vue'
 
-// === Interaction (5) ===
+// === Interaction (6) ===
 import DdSwipeAction from './components/dd-swipe-action/dd-swipe-action.vue'
 import DdSwipe from './components/dd-swipe/dd-swipe.vue'
 import DdSwipeItem from './components/dd-swipe-item/dd-swipe-item.vue'
 import DdPullRefresh from './components/dd-pull-refresh/dd-pull-refresh.vue'
 import DdLoadmore from './components/dd-loadmore/dd-loadmore.vue'
+import DdVirtualList from './components/dd-virtual-list/dd-virtual-list.vue'
 
-// === Mini Program (2) ===
+// === Mini Program (3) ===
 import DdCapsuleButton from './components/dd-capsule-button/dd-capsule-button.vue'
 import DdMiniProgramNavbar from './components/dd-mini-program-navbar/dd-mini-program-navbar.vue'
+import DdSafeArea from './components/dd-safe-area/dd-safe-area.vue'
 
 // === Canvas (5) ===
 import DdCanvas from './components/dd-canvas/dd-canvas.vue'
@@ -130,14 +134,17 @@ const components = {
   DdCard, DdRoomCard, DdGoodsCard, DdFeatureGrid, DdWaterfall, DdSticky, DdBillDetail, DdWorkorderCard, DdOrderList, DdCalendar, DdWeekGrid, DdQrcode,
   DdSubmitBar,
   DdCartBar,
+  DdPaySheet,
   DdTag, DdStatCard, DdChampionCard, DdAvatar, DdAvatarGroup, DdBadge,
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
+  DdNoticeBar,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,
-  DdCapsuleButton, DdMiniProgramNavbar,
+  DdVirtualList,
+  DdCapsuleButton, DdMiniProgramNavbar, DdSafeArea,
   DdCanvas, DdBarcode, DdCropper, DdSignature, DdPoster,
 }
 
@@ -163,14 +170,17 @@ export {
   DdCard, DdRoomCard, DdGoodsCard, DdFeatureGrid, DdWaterfall, DdSticky, DdBillDetail, DdWorkorderCard, DdOrderList, DdCalendar, DdWeekGrid, DdQrcode,
   DdSubmitBar,
   DdCartBar,
+  DdPaySheet,
   DdTag, DdStatCard, DdChampionCard, DdAvatar, DdAvatarGroup, DdBadge,
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
+  DdNoticeBar,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,
-  DdCapsuleButton, DdMiniProgramNavbar,
+  DdVirtualList,
+  DdCapsuleButton, DdMiniProgramNavbar, DdSafeArea,
   DdCanvas, DdBarcode, DdCropper, DdSignature, DdPoster,
 }
 
@@ -193,6 +203,9 @@ export type {
 
 // 购物车条目类型（dd-cart-bar 配套）
 export type { DdCartItem } from './components/dd-cart-bar/cart-bar'
+
+// 支付渠道类型（dd-pay-sheet 配套）
+export type { PayChannel } from './components/dd-pay-sheet/pay-sheet'
 
 // 订单列表条目类型（dd-order-list 配套）
 export type { DdOrderItem, DdOrderLine } from './components/dd-order-list/order-list'
