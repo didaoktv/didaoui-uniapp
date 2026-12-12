@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 
-// === Input (25) ===
+// === Input (27) ===
 import DdButton from './components/dd-button/dd-button.vue'
 import DdCodeButton from './components/dd-code-button/dd-code-button.vue'
 import DdInput from './components/dd-input/dd-input.vue'
@@ -26,6 +26,10 @@ import DdCascader from './components/dd-cascader/dd-cascader.vue'
 import DdGoodsSku from './components/dd-goods-sku/dd-goods-sku.vue'
 import DdPackageSku from './components/dd-package-sku/dd-package-sku.vue'
 import DdTreeSelect from './components/dd-tree-select/dd-tree-select.vue'
+import DdArea from './components/dd-area/dd-area.vue'
+import DdCodeInput from './components/dd-code-input/dd-code-input.vue'
+
+export type { AreaNode } from './components/dd-area/area'
 
 // === Navigation (14) ===
 import DdNavigation from './components/dd-navigation/dd-navigation.vue'
@@ -60,7 +64,7 @@ import DdSubmitBar from './components/dd-submit-bar/dd-submit-bar.vue'
 import DdCartBar from './components/dd-cart-bar/dd-cart-bar.vue'
 import DdPaySheet from './components/dd-pay-sheet/dd-pay-sheet.vue'
 
-// === Display (27) ===
+// === Display (29) ===
 import DdTag from './components/dd-tag/dd-tag.vue'
 import DdStatCard from './components/dd-stat-card/dd-stat-card.vue'
 import DdChampionCard from './components/dd-champion-card/dd-champion-card.vue'
@@ -88,6 +92,8 @@ import DdParse from './components/dd-parse/dd-parse.vue'
 import DdMarkdown from './components/dd-markdown/dd-markdown.vue'
 import DdPrice from './components/dd-price/dd-price.vue'
 import DdNoticeBar from './components/dd-notice-bar/dd-notice-bar.vue'
+import DdResult from './components/dd-result/dd-result.vue'
+import DdVideo from './components/dd-video/dd-video.vue'
 
 // === Overlay (11) ===
 import DdPortal from './components/dd-portal/dd-portal.vue'
@@ -126,7 +132,7 @@ const components = {
   DdButton, DdCodeButton, DdInput, DdSwitch, DdCheckbox, DdCheckboxGroup, DdRadio, DdRadioGroup, DdForm,
   DdSearchBar, DdSlider, DdStepper, DdDatePicker, DdField,
   DdPicker, DdRate, DdUpload, DdIcon,
-  DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect,
+  DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect, DdArea, DdCodeInput,
   DdNavigation, DdTopNavbar, DdSegmentedTab, DdSwipeableTab,
   DdDrawer, DdTabbar, DdTabbarItem, DdBacktop,
   DdCollapse, DdCollapseItem, DdDropdownMenu, DdDropdownItem,
@@ -139,7 +145,7 @@ const components = {
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
-  DdNoticeBar,
+  DdNoticeBar, DdResult, DdVideo,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,
@@ -162,7 +168,7 @@ export {
   DdButton, DdCodeButton, DdInput, DdSwitch, DdCheckbox, DdCheckboxGroup, DdRadio, DdRadioGroup, DdForm,
   DdSearchBar, DdSlider, DdStepper, DdDatePicker, DdField,
   DdPicker, DdRate, DdUpload, DdIcon,
-  DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect,
+  DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect, DdArea, DdCodeInput,
   DdNavigation, DdTopNavbar, DdSegmentedTab, DdSwipeableTab,
   DdDrawer, DdTabbar, DdTabbarItem, DdBacktop,
   DdCollapse, DdCollapseItem, DdDropdownMenu, DdDropdownItem,
@@ -175,7 +181,7 @@ export {
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
-  DdNoticeBar,
+  DdNoticeBar, DdResult, DdVideo,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,

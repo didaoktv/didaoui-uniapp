@@ -6,7 +6,7 @@
 
 - **帝王级配色** — 帝王金 `#F5A623` + 皇家蓝 `#2D4BA0` 双主色，暗色主题默认
 - **玻璃拟态设计** — 多层级玻璃拟态效果，打造高端夜店沉浸感
-- **106 个精心打磨的组件** — 覆盖表单、导航、布局卡片、数据展示、浮层反馈、交互、画布七大类，含 KTV 业务组件（房态卡、账单明细、工单卡、日历、周视图排班网格、二维码、收银台支付面板）
+- **110 个精心打磨的组件** — 覆盖表单、导航、布局卡片、数据展示、浮层反馈、交互、画布七大类，含 KTV 业务组件（房态卡、账单明细、工单卡、日历、周视图排班网格、二维码、收银台支付面板）
 - **Vue3 + TypeScript** — 完整类型定义，Composition API
 - **多端兼容** — H5 / 微信小程序 / 抖音小程序 / Android / iOS
 
@@ -50,10 +50,10 @@ import { DdButton, DdInput } from '@didaoktv/didaoui-uniapp'
 
 | 分类    | 数量 | 组件                                                                                                                                            |
 | ----- | -- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 表单输入  | 25 | Button, CodeButton, Input, Form, Field, Switch, Checkbox, CheckboxGroup, Radio, RadioGroup, Stepper, SearchBar, Slider, DatePicker, Picker, Rate, Upload, Icon, Keyboard, NumberKeyboard, CarKeyboard, Cascader, GoodsSku, PackageSku, TreeSelect |
+| 表单输入  | 27 | Button, CodeButton, CodeInput, Input, Form, Field, Switch, Checkbox, CheckboxGroup, Radio, RadioGroup, Stepper, SearchBar, Slider, DatePicker, Picker, Rate, Upload, Icon, Keyboard, NumberKeyboard, CarKeyboard, Cascader, Area, GoodsSku, PackageSku, TreeSelect |
 | 导航     | 14 | Navigation, TopNavbar, SegmentedTab, SwipeableTab, Drawer, Tabbar, TabbarItem, Backtop, Collapse, CollapseItem, DropdownMenu, DropdownItem, Sidebar, SidebarItem |  |
 | 布局/卡片 | 13 | Card, RoomCard, GoodsCard, FeatureGrid, Waterfall, Sticky, BillDetail, WorkorderCard, Calendar, Qrcode, SubmitBar, CartBar, PaySheet                                                             |
-| 数据展示  | 27 | Tag, StatCard, ChampionCard, Avatar, AvatarGroup, Badge, ListCell, Cell, CellGroup, Fold, CountDown, Divider, Image, Progress, Skeleton, EmptyState, Step, Steps, Text, Link, Copy, Album, Coupon, Parse, Markdown, Price, NoticeBar |
+| 数据展示  | 29 | Tag, StatCard, ChampionCard, Avatar, AvatarGroup, Badge, ListCell, Cell, CellGroup, Fold, CountDown, Divider, Image, Video, Progress, Skeleton, EmptyState, Result, Step, Steps, Text, Link, Copy, Album, Coupon, Parse, Markdown, Price, NoticeBar |
 | 浮层反馈  | 11 | Modal, ActionSheet, Toast, Alert, Loading, Dialog, Overlay, Popup, Popover, PopoverItem, Portal                                                   |
 | 交互    | 6  | SwipeAction, Swipe, SwipeItem, PullRefresh, Loadmore, VirtualList                                                                                         |
 | 小程序专属 | 3  | CapsuleButton, MiniProgramNavbar, SafeArea                                                                                                             |

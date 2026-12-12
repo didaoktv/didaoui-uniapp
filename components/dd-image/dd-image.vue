@@ -37,6 +37,10 @@ interface Props {
   round?: boolean
   lazyLoad?: boolean
   showMenuByLongpress?: boolean
+  /** 点击开启全屏预览（uni.previewImage），默认关 */
+  preview?: boolean
+  /** 参与预览的图片列表；提供时优先于单张 src */
+  previewList?: string[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -48,6 +52,8 @@ const props = withDefaults(defineProps<Props>(), {
   round: false,
   lazyLoad: false,
   showMenuByLongpress: false,
+  preview: false,
+  previewList: () => [],
 })
 
 const emit = defineEmits<{
@@ -96,6 +102,11 @@ function onError(ev: any) {
 
 function onClick(ev: any) {
   emit('click', ev)
+  if (!props.preview && !props.previewList.length) return
+  const urls = props.previewList.length ? props.previewList : props.src ? [props.src] : []
+  if (!urls.length) return
+  const current = urls.indexOf(props.src) > -1 ? props.src : urls[0]
+  uni.previewImage({ urls, current })
 }
 
 watch(
