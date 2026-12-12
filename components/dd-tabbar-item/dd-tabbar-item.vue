@@ -86,7 +86,7 @@ function onClick() {
 
   &__label {
     font-size: 20rpx;
-    line-height: 1.2;
+    line-height: $dd-line-height-overline;
     @include dd-ellipsis(1);
   }
 

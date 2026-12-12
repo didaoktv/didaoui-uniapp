@@ -134,7 +134,6 @@ defineExpose({ refresh: measure })
 @import '../../scss/mixins';
 
 .dd-seg {
-  font-family: $dd-font-body;
 }
 
 // === pill ===
@@ -231,7 +230,7 @@ defineExpose({ refresh: measure })
 }
 
 .dd-seg__label {
-  line-height: 1.2;
+  line-height: $dd-line-height-body;
   @include dd-ellipsis(1);
 }
 

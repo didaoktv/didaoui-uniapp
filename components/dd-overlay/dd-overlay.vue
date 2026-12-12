@@ -1,20 +1,47 @@
 <template>
   <dd-portal>
-  <view
-    class="dd-overlay"
-    :class="{ 'dd-overlay--show': modelValue }"
-    :style="{ zIndex: zIndexConfig.overlay, '--dd-overlay-duration': `${duration}s` }"
-    @click="onClick"
-    @touchmove="onTouchMove"
-    @touchmove.stop.prevent="onTouchMove"
-  >
-    <slot></slot>
-  </view>
+    <!-- 原生组件层级兜底：仅小程序端。cover-view 内只能放 cover-view/cover-image，遮罩无内容故安全。
+         ponytail: 同层渲染已是现代基础库主流，cover-view 仅老基础库/抖音/部分 App 兜底，默认不开。 -->
+    <!-- #ifdef MP -->
+    <cover-view
+      v-if="useCover"
+      class="dd-overlay"
+      :class="rootClass"
+      :style="rootStyle"
+      @click="onClick"
+      @touchmove.stop.prevent="onTouchMove"
+    >
+      <slot></slot>
+    </cover-view>
+    <view
+      v-else
+      class="dd-overlay"
+      :class="rootClass"
+      :style="rootStyle"
+      @click="onClick"
+      @touchmove="onTouchMove"
+      @touchmove.stop.prevent="onTouchMove"
+    >
+      <slot></slot>
+    </view>
+    <!-- #endif -->
+    <!-- #ifndef MP -->
+    <view
+      class="dd-overlay"
+      :class="rootClass"
+      :style="rootStyle"
+      @click="onClick"
+      @touchmove="onTouchMove"
+      @touchmove.stop.prevent="onTouchMove"
+    >
+      <slot></slot>
+    </view>
+    <!-- #endif -->
   </dd-portal>
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import DdPortal from '../dd-portal/dd-portal.vue'
 // z-index 统一取 libs/config/zIndex.js（overlay 遮罩档，不对外暴露）
 import zIndexConfig from '../../libs/config/zIndex.js'
@@ -24,6 +51,14 @@ interface Props {
   lockScroll?: boolean
   duration?: number
   closeOnClickOverlay?: boolean
+  /** 原生组件层级兜底：开启且 nativeComponents 非空时，小程序端遮罩改用 cover-view 渲染（同层渲染失效时的最后手段） */
+  nativeSafe?: boolean
+  /** 当前页存在的原生组件类型，如 ['video','map']；配合 nativeSafe，非空才启用 cover-view */
+  nativeComponents?: string[]
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -31,12 +66,32 @@ const props = withDefaults(defineProps<Props>(), {
   lockScroll: true,
   duration: 0.3,
   closeOnClickOverlay: true,
+  nativeSafe: false,
+  nativeComponents: () => [],
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
   (e: 'click'): void
 }>()
+
+// 是否启用 cover-view 兜底（仅小程序端；H5/App 无原生组件层级问题）
+const useCover = computed(() => {
+  // #ifdef MP
+  return props.nativeSafe && props.nativeComponents.length > 0
+  // #endif
+  // #ifndef MP
+  return false
+  // #endif
+})
+
+const rootClass = computed(() => [{ 'dd-overlay--show': props.modelValue }, props.customClass])
+const rootStyle = computed(() => [
+  { zIndex: zIndexConfig.overlay, '--dd-overlay-duration': `${props.duration}s` },
+  props.customStyle,
+])
 
 // 模块级引用计数器：堆叠 overlay 时正确解锁 (ponytail: 全局计数，多实例共享)
 let ddOverlayLockCount = 0

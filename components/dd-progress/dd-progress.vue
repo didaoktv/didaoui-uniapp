@@ -131,7 +131,7 @@ function stepStatus(i: number): 'done' | 'current' | 'pending' {
     height: 100%;
     border-radius: $dd-radius-full;
     @include dd-transition(width 0.3s ease);
-    box-shadow: 0 0 16rpx rgba(245, 166, 35, 0.5);
+    box-shadow: 0 0 16rpx rgba($dd-primary-500, 0.5);
     position: relative;
     overflow: hidden;
 
@@ -145,7 +145,7 @@ function stepStatus(i: number): 'done' | 'current' | 'pending' {
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.3),
+        var(--dd-text-glow, #{$dd-text-glow}),
         transparent
       );
       animation: dd-progress-shimmer 1.5s linear infinite;
@@ -180,7 +180,7 @@ function stepStatus(i: number): 'done' | 'current' | 'pending' {
 
   &__circle-text {
     font-size: $dd-font-size-lead;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--dd-text-primary, #{$dd-text-primary});
     font-variant-numeric: tabular-nums;
   }
@@ -214,7 +214,7 @@ function stepStatus(i: number): 'done' | 'current' | 'pending' {
     &--done,
     &--current {
       background: var(--dd-gradient-primary, #{$dd-gradient-primary});
-      box-shadow: 0 0 12rpx rgba(245, 166, 35, 0.5);
+      box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.5);
     }
 
     &--current {

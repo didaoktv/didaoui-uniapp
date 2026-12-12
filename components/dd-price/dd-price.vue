@@ -73,6 +73,8 @@ const pricePair = computed<string[] | null>(() => {
   color: inherit;
   font-weight: 600;
   line-height: 1;
+  // 金额数字等宽，竖向/滚动对齐不跳动
+  font-variant-numeric: tabular-nums;
 
   &__prefix,
   &__suffix {

@@ -1,7 +1,7 @@
 <template>
   <!-- 内容经 portal 提升到页面根节点：规避 transform 祖先劫持 fixed 定位（详见 dd-portal 组件） -->
   <dd-portal>
-    <view class="dd-dialog">
+    <view class="dd-dialog" :class="customClass" :style="customStyle">
       <view
         class="dd-dialog__mask"
         :class="{ 'dd-dialog__mask--show': modelValue }"
@@ -86,6 +86,10 @@ interface Props {
   closeOnClickOverlay?: boolean
   /** 异步关闭：确认/取消/遮罩只发事件不自动关窗，由调用方（如表单校验）自行控制 modelValue */
   asyncClose?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -102,6 +106,8 @@ const props = withDefaults(defineProps<Props>(), {
   width: '640rpx',
   closeOnClickOverlay: false,
   asyncClose: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -201,7 +207,7 @@ function onCancel() {
     font-size: $dd-font-size-h4;
     font-weight: $dd-font-weight-h4;
     color: var(--dd-text-primary, #{$dd-text-primary});
-    line-height: 1.3;
+    line-height: $dd-line-height-h4;
   }
 
   &__body {

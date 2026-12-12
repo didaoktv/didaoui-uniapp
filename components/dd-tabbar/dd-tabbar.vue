@@ -6,12 +6,15 @@
   ></view>
   <view
     class="dd-tabbar"
-    :class="{
-      'dd-tabbar--fixed': fixed,
-      'dd-tabbar--border': border,
-      'dd-tabbar--safe': safeAreaInsetBottom,
-    }"
-    :style="{ zIndex: zIndexConfig.sticky }"
+    :class="[
+      {
+        'dd-tabbar--fixed': fixed,
+        'dd-tabbar--border': border,
+        'dd-tabbar--safe': safeAreaInsetBottom,
+      },
+      customClass,
+    ]"
+    :style="[{ zIndex: zIndexConfig.sticky }, customStyle]"
   >
     <slot></slot>
   </view>
@@ -30,6 +33,10 @@ interface Props {
   safeAreaInsetBottom?: boolean
   activeColor?: string
   inactiveColor?: string
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -40,6 +47,8 @@ const props = withDefaults(defineProps<Props>(), {
   safeAreaInsetBottom: true,
   activeColor: '#F5A623',
   inactiveColor: '#9E9E9E',
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

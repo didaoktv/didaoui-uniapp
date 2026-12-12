@@ -169,13 +169,13 @@ watch(() => props.options, measure)
     color: var(--dd-primary-400, #{$dd-primary-400});
     font-weight: 600;
     .dd-swipe__label {
-      text-shadow: 0 0 12px rgba(245, 166, 35, 0.5);
+      text-shadow: 0 0 12px rgba($dd-primary-500, 0.5);
     }
   }
 }
 
 .dd-swipe__label {
-  line-height: 1.2;
+  line-height: $dd-line-height-body;
   @include dd-ellipsis(1);
 }
 

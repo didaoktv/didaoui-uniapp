@@ -144,9 +144,8 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
 @import '../../scss/variables';
 @import '../../scss/mixins';
 .dd-markdown {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   font-size: $dd-font-size-h4;
-  line-height: 1.6;
+  line-height: $dd-line-height-h4;
   color: var(--dd-fg, #{$dd-fg});
   padding: $dd-space-4;
   word-wrap: break-word;
@@ -155,37 +154,37 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
   :deep(h1) {
     font-size: $dd-font-size-display;
     margin: $dd-space-2 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   :deep(h2) {
     font-size: $dd-font-size-h1;
     margin: $dd-space-2 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   :deep(h3) {
     font-size: $dd-font-size-h3;
     margin: 14rpx 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   :deep(h4) {
     font-size: $dd-font-size-h4;
     margin: 14rpx 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   :deep(h5) {
     font-size: 26rpx;
     margin: 12rpx 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   :deep(h6) {
     font-size: $dd-font-size-overline;
     margin: 10rpx 0;
-    font-weight: bold;
+    font-weight: 600;
   }
   
   /* 段落样式 */
@@ -226,13 +225,13 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
   :deep(blockquote) {
     margin: $dd-space-2 0;
     padding: 0 20rpx;
-    border-left: 4px solid var(--dd-border-default, #{$dd-border-default});
+    border-left: 8rpx solid var(--dd-border-default, #{$dd-border-default});
     color: var(--dd-text-secondary, #{$dd-text-secondary});
   }
   
   /* 代码样式 */
   :deep(&-code) {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-family: $dd-font-mono;
     font-size: $dd-font-size-body;
     background-color: var(--dd-surface-container, #{$dd-surface-container});
     padding: 6rpx 12rpx;
@@ -245,7 +244,7 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
   }
   
   :deep(pre) {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-family: $dd-font-mono;
     font-size: $dd-font-size-body;
     background-color: var(--dd-surface-container, #{$dd-surface-container});
     padding: $dd-space-4;
@@ -268,7 +267,7 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
     th,
     td {
       padding: 12rpx 26rpx;
-      border: 1px solid #dfe2e5;
+      border: 1px solid var(--dd-neutral-100, #{$dd-neutral-100});
     }
     
     th {
@@ -276,7 +275,7 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
     }
     
     tr:nth-child(2n) {
-      background-color: #f6f8fa;
+      background-color: var(--dd-neutral-50, #{$dd-neutral-50});
     }
   }
   
@@ -284,7 +283,7 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
   :deep(img) {
     max-width: 100%;
     box-sizing: content-box;
-    background-color: #fff;
+    background-color: var(--dd-color-white, #{$dd-color-white});
     margin: $dd-space-4 0;
   }
   
@@ -308,13 +307,13 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
   align-items: flex-start;
   padding-right: 20rpx;
   margin-right: 20rpx;
-  border-right: 1px solid #ddd;
+  border-right: 1px solid var(--dd-neutral-100, #{$dd-neutral-100});
   user-select: none;
   
   .dd-markdown-line-number {
-    color: #999;
+    color: var(--dd-neutral-300, #{$dd-neutral-300});
     font-size: $dd-font-size-body;
-    line-height: 1.6;
+    line-height: $dd-line-height-body;
   }
 }
 </style>

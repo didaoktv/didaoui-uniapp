@@ -504,7 +504,7 @@ defineExpose({
         display: flex;
         justify-content: center;
         align-items: center;
-        background-color: #f7f7f7;
+        background-color: var(--dd-neutral-50, #{$dd-neutral-50});
         position: absolute;
         top: 0;
         bottom: 0;

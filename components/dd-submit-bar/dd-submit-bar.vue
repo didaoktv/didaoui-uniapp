@@ -4,7 +4,7 @@
     class="dd-submit-bar__placeholder"
     :class="{ 'dd-submit-bar__placeholder--safe': safeAreaInsetBottom }"
   ></view>
-  <view class="dd-submit-bar" :class="{ 'dd-submit-bar--safe': safeAreaInsetBottom }" :style="{ zIndex: zIndexConfig.sticky }">
+  <view class="dd-submit-bar" :class="[{ 'dd-submit-bar--safe': safeAreaInsetBottom }, customClass]" :style="[{ zIndex: zIndexConfig.sticky }, customStyle]">
     <slot name="top"></slot>
     <view v-if="hasTip" class="dd-submit-bar__tip">
       <dd-icon v-if="tipIcon" :name="tipIcon" class="dd-submit-bar__tip-icon" />
@@ -78,6 +78,10 @@ interface Props {
   decimalLength?: string | number
   /** 是否预留底部安全区 */
   safeAreaInsetBottom?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -95,6 +99,8 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: false,
   decimalLength: 2,
   safeAreaInsetBottom: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

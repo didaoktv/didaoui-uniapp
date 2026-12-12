@@ -121,7 +121,7 @@
 				bottom: 0;
 				left: 0;
 				right: 0;
-				background-color: rgba(0, 0, 0, 0.3);
+				background-color: rgba($dd-color-black, 0.3);
 				@include dd-flex;
 				align-items: center;
 				justify-content: center;

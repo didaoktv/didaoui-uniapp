@@ -64,7 +64,7 @@ import DdSubmitBar from './components/dd-submit-bar/dd-submit-bar.vue'
 import DdCartBar from './components/dd-cart-bar/dd-cart-bar.vue'
 import DdPaySheet from './components/dd-pay-sheet/dd-pay-sheet.vue'
 
-// === Display (29) ===
+// === Display (30) ===
 import DdTag from './components/dd-tag/dd-tag.vue'
 import DdStatCard from './components/dd-stat-card/dd-stat-card.vue'
 import DdChampionCard from './components/dd-champion-card/dd-champion-card.vue'
@@ -94,6 +94,7 @@ import DdPrice from './components/dd-price/dd-price.vue'
 import DdNoticeBar from './components/dd-notice-bar/dd-notice-bar.vue'
 import DdResult from './components/dd-result/dd-result.vue'
 import DdVideo from './components/dd-video/dd-video.vue'
+import DdWatermark from './components/dd-watermark/dd-watermark.vue'
 
 // === Overlay (11) ===
 import DdPortal from './components/dd-portal/dd-portal.vue'
@@ -116,10 +117,15 @@ import DdPullRefresh from './components/dd-pull-refresh/dd-pull-refresh.vue'
 import DdLoadmore from './components/dd-loadmore/dd-loadmore.vue'
 import DdVirtualList from './components/dd-virtual-list/dd-virtual-list.vue'
 
-// === Mini Program (3) ===
-import DdCapsuleButton from './components/dd-capsule-button/dd-capsule-button.vue'
-import DdMiniProgramNavbar from './components/dd-mini-program-navbar/dd-mini-program-navbar.vue'
+// === Host Adapt (8) ===
+import DdNavbar from './components/dd-navbar/dd-navbar.vue'
+import DdStatusBar from './components/dd-status-bar/dd-status-bar.vue'
+import DdNavbarCapsule from './components/dd-navbar-capsule/dd-navbar-capsule.vue'
+import DdPlaceholder from './components/dd-placeholder/dd-placeholder.vue'
 import DdSafeArea from './components/dd-safe-area/dd-safe-area.vue'
+import DdPage from './components/dd-page/dd-page.vue'
+import DdScrollView from './components/dd-scroll-view/dd-scroll-view.vue'
+import DdKeyboardAvoid from './components/dd-keyboard-avoid/dd-keyboard-avoid.vue'
 
 // === Canvas (5) ===
 import DdCanvas from './components/dd-canvas/dd-canvas.vue'
@@ -145,12 +151,12 @@ const components = {
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
-  DdNoticeBar, DdResult, DdVideo,
+  DdNoticeBar, DdResult, DdVideo, DdWatermark,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,
   DdVirtualList,
-  DdCapsuleButton, DdMiniProgramNavbar, DdSafeArea,
+  DdNavbar, DdStatusBar, DdNavbarCapsule, DdPlaceholder, DdSafeArea, DdPage, DdScrollView, DdKeyboardAvoid,
   DdCanvas, DdBarcode, DdCropper, DdSignature, DdPoster,
 }
 
@@ -181,16 +187,17 @@ export {
   DdListCell, DdCell, DdCellGroup, DdFold, DdCountDown, DdDivider,
   DdImage, DdProgress, DdSkeleton, DdEmptyState, DdStep, DdSteps,
   DdText, DdLink, DdCopy, DdAlbum, DdCoupon, DdParse, DdMarkdown, DdPrice,
-  DdNoticeBar, DdResult, DdVideo,
+  DdNoticeBar, DdResult, DdVideo, DdWatermark,
   DdModal, DdActionSheet, DdToast, DdAlert, DdLoading,
   DdPortal, DdDialog, DdOverlay, DdPopup, DdPopover, DdPopoverItem,
   DdSwipeAction, DdSwipe, DdSwipeItem, DdPullRefresh, DdLoadmore,
   DdVirtualList,
-  DdCapsuleButton, DdMiniProgramNavbar, DdSafeArea,
+  DdNavbar, DdStatusBar, DdNavbarCapsule, DdPlaceholder, DdSafeArea, DdPage, DdScrollView, DdKeyboardAvoid,
   DdCanvas, DdBarcode, DdCropper, DdSignature, DdPoster,
 }
 
 export * from './libs/utils'
+export * from './libs/host'
 
 // 表单校验类型（dd-form/dd-field 配套）
 export type {

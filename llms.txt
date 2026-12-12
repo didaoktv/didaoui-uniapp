@@ -4,7 +4,7 @@
 
 ## 事实源（信息冲突时以此为准）
 
-- [index.ts](index.ts): 组件注册与导出的唯一事实源，110 个组件按分类注释归组；新增/删除组件必须同步此文件
+- [index.ts](index.ts): 组件注册与导出的唯一事实源，116 个组件按分类注释归组；新增/删除组件必须同步此文件
 - [AGENTS.md](AGENTS.md): 编码守则——目录结构、BEM、`var(--dd-x, #{$dd-x})` 主题消费形式、多端条件编译、type-check 与发布红线
 - [README.md](README.md): 面向使用者的安装说明、三层主题机制、设计规范
 - [scss/_variables.scss](scss/_variables.scss): 全量 `$dd-*` 设计 token（`!default`，消费者可编译期覆盖）
@@ -18,7 +18,7 @@
 ```ts
 // main.ts —— 两端（uniapp-staff/customer）已统一此接法
 import ui from '@didaoktv/didaoui-uniapp'
-app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
+app.use(ui) // 116 个 dd-* 全局注册，模板直接写 <dd-xxx>
 
 // App.vue <style> —— 运行时主题（不引入则组件用 SCSS 兜底值渲染）
 // @import '@didaoktv/didaoui-uniapp/scss/theme';
@@ -89,7 +89,7 @@ app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-cart-bar](components/dd-cart-bar/dd-cart-bar.vue): 购物车栏（外卖式：入口圆钮+数量角标 → 弹出已选商品弹层）。items: DdCartItem[](id/name/image/price(分)/count/specs) 受控、v-model 弹层显隐、label/suffixLabel/tips/title/clearText/clearConfirm、buttonText/buttonType/buttonColor/loading/disabled（空车自动禁）、maxListHeight/placeholder/safeAreaInsetBottom；emit update:modelValue/change(items，减到0剔除)/submit/clear/item-click/open/close；类型 DdCartItem 从 index.ts 导出；弹层复用 dd-popup，商品行复用 dd-goods-card 小号横卡（stepper 走 price-right 插槽），清空走库内 dd-dialog 二次确认（H5 恒在弹层之上）
 - [dd-pay-sheet](components/dd-pay-sheet/dd-pay-sheet.vue): 收银台支付面板（底部弹层：金额+渠道单选+确认）。v-model 显隐、amount(分)/channels: PayChannel[]({value,label,icon?})/title/loading/confirmText、customStyle/customClass；内部默认选中首个渠道并在打开时校正；emit update:modelValue/confirm(所选渠道 value)/cancel(点遮罩)；slots header/footer；类型 PayChannel 从 index.ts 导出；弹层复用 dd-popup、金额 dd-price、按钮 dd-button
 
-### 数据展示 (29)
+### 数据展示 (30)
 
 - [dd-tag](components/dd-tag/dd-tag.vue): 标签。type filled/outlined/dot、variant primary/accent/success/warning/error/info/default、size/round/closable/bgColor/color
 - [dd-stat-card](components/dd-stat-card/dd-stat-card.vue): 统计卡。variant 8 语义色（primary/success/warning/error/accent/neutral/info/vip）、trend up/down/none、title/value/prefix/trendValue；emit click
@@ -103,6 +103,7 @@ app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-divider](components/dd-divider/dd-divider.vue): 分割线
 - [dd-image](components/dd-image/dd-image.vue): 图片（加载态/失败态）；点击全屏预览 preview/previewList（走 uni.previewImage，默认关以保后向兼容）
 - [dd-video](components/dd-video/dd-video.vue): 视频（uni video 封装）。src/poster/controls/autoplay/muted/loop/objectFit/live/initialTime/width/height；emit play/pause/ended/timeupdate/error
+- [dd-watermark](components/dd-watermark/dd-watermark.vue): 页面级水印（防截图/版权）。text/fontSize/color/opacity/rotate/gapX/gapY；铺满视口、穿透点击
 - [dd-progress](components/dd-progress/dd-progress.vue): 进度条
 - [dd-skeleton](components/dd-skeleton/dd-skeleton.vue): 骨架屏
 - [dd-empty-state](components/dd-empty-state/dd-empty-state.vue): 空状态
@@ -126,8 +127,8 @@ app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-action-sheet](components/dd-action-sheet/dd-action-sheet.vue): 动作面板
 - [dd-toast](components/dd-toast/dd-toast.vue): 函数式 Toast——页面挂一次 `<dd-toast />`，然后 `import { showToast, showSuccess, showError, showLoading, hideToast } from '@didaoktv/didaoui-uniapp'`
 - [dd-loading](components/dd-loading/dd-loading.vue): 加载指示
-- [dd-overlay](components/dd-overlay/dd-overlay.vue): 遮罩层（其余浮层组件的基座）
-- [dd-popup](components/dd-popup/dd-popup.vue): 弹出层。v-model:boolean、position top/bottom/left/right/center、round/closeable/closeIconPosition/safeAreaInsetBottom/width/height/zIndex
+- [dd-overlay](components/dd-overlay/dd-overlay.vue): 遮罩层（其余浮层组件的基座）；nativeSafe+nativeComponents 走 cover-view 原生组件层级兜底（仅小程序端，默认关）
+- [dd-popup](components/dd-popup/dd-popup.vue): 弹出层。v-model:boolean、position top/bottom/left/right/center、round/closeable/closeIconPosition/safeAreaInsetBottom/width/height/zIndex；nativeSafe/nativeComponents 原生组件层级兜底（仅小程序端遮罩，默认关）
 - [dd-popover](components/dd-popover/dd-popover.vue) / [dd-popover-item](components/dd-popover-item/dd-popover-item.vue): 气泡弹出菜单
 
 ### 交互 (6)
@@ -138,11 +139,16 @@ app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-loadmore](components/dd-loadmore/dd-loadmore.vue): 加载更多/列表状态（加载中/无更多）
 - [dd-virtual-list](components/dd-virtual-list/dd-virtual-list.vue): 虚拟列表。items/itemHeight(rpx，传则等高快路径)/height(rpx)/buffer/estimatedItemHeight(rpx，变高模式估算)；作用域插槽 {item,index}；emit scroll/scrolltolower。不传 itemHeight 时按实测高度支持变高行
 
-### 小程序专属 (3)
+### 宿主适配 (8)
 
-- [dd-capsule-button](components/dd-capsule-button/dd-capsule-button.vue): 微信胶囊按钮替代。variant default/back-only/close-only；emit back/menu
-- [dd-mini-program-navbar](components/dd-mini-program-navbar/dd-mini-program-navbar.vue): 小程序自定义导航栏（对齐原生胶囊位置）
-- [dd-safe-area](components/dd-safe-area/dd-safe-area.vue): 安全区占位。position top/bottom、background；bottom 吃 env(safe-area-inset-bottom)，top 用 JS safeAreaInsets 兜底（小程序 env(top) 常为 0）
+- [dd-navbar](components/dd-navbar/dd-navbar.vue): 自定义导航栏。fixed/placeholder/border/transparent/safeAreaInsetTop/showBack/backText/leftDisabled/rightDisabled/zIndex/fallbackPath；自动避让原生胶囊（getMenuButtonBoundingClientRect），槽 left/default/right/capsule/below；emit back/click-left/click-right
+- [dd-status-bar](components/dd-status-bar/dd-status-bar.vue): 状态栏占位。background；高度走 JS getStatusBarHeight（H5=0）
+- [dd-navbar-capsule](components/dd-navbar-capsule/dd-navbar-capsule.vue): 导航胶囊（glass + dd-icon 返回箭头/更多）。variant default/back-only/close-only、showBack/showMenu/fixed/background；emit back/menu
+- [dd-placeholder](components/dd-placeholder/dd-placeholder.vue): 通用占位块。type custom/navbar/status-bar、height(rpx)/background；navbar 自动取整高
+- [dd-safe-area](components/dd-safe-area/dd-safe-area.vue): 安全区占位。position top/bottom/both、background；bottom 吃 env(safe-area-inset-bottom)，top 用 JS safeAreaInsets 兜底（小程序 env(top) 常为 0）
+- [dd-page](components/dd-page/dd-page.vue): 页面骨架（navbar + 滚动内容 + 吸底 footer 三段式）。navbar/embedded/scroll、透传 title/showBack/border 与 navProps；槽 header/default/footer/nav-left/nav-right/nav-title/nav-below；emit back/scroll/scrolltolower/scrolltoupper；ref: scrollTo。内部组合 dd-navbar/dd-scroll-view/dd-safe-area，自身不做宿主数值计算
+- [dd-scroll-view](components/dd-scroll-view/dd-scroll-view.vue): 滚动容器。scrollY/scrollX、offsetTop(number|'navbar')、lowerThreshold(rpx)、refresh+refreshing（复用 dd-pull-refresh）、enhanced/showScrollbar/scrollWithAnimation；高度按 --dd-scroll-h(calc(100vh - offsetTop)) 注入；emit scroll/scrolltolower/scrolltoupper/refreshed/update:refreshing；ref: scrollTo/scrollTop
+- [dd-keyboard-avoid](components/dd-keyboard-avoid/dd-keyboard-avoid.vue): 键盘避让容器（吸底随键盘上浮）。value(v-model 输入态)/offset(rpx)；小程序/App 走 uni.onKeyboardHeightChange、H5 走 visualViewport，底部补 padding；emit update:value。搭配内部 input 用 adjust-position=false
 
 ### 画布 (5)
 
@@ -157,7 +163,8 @@ app.use(ui) // 110 个 dd-* 全局注册，模板直接写 <dd-xxx>
 | 需求 | 用 | 不用 |
 |---|---|---|
 | 底部主导航 | dd-tabbar（完整）/ dd-navigation（轻量 icon+label） | — |
-| 顶部标题栏 | dd-top-navbar（带返回/占位/状态栏适配） | — |
+| 页面顶部标题栏 / 自定义导航 | dd-top-navbar（轻量标题）/ dd-navbar（自定义导航，自动胶囊避让+等高占位） | — |
+| 顶部占位 | dd-placeholder（type=navbar 自动整高）/ dd-status-bar（仅状态栏高度） | — |
 | 确认弹窗 | dd-dialog（双按钮）/ dd-alert（单按钮轻提示） | dd-modal（自定义内容才用） |
 | 自定义内容弹层 | dd-popup（五方向）/ dd-modal（dialog/bottom-sheet） | — |
 | 选择菜单 | dd-action-sheet（动作）/ dd-picker（数据列） | — |

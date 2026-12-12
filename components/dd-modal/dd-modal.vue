@@ -5,7 +5,7 @@ let activeModalClose: (() => void) | null = null
 
 <template>
   <dd-portal>
-  <view class="dd-modal">
+  <view class="dd-modal" :class="customClass" :style="customStyle">
     <view
       v-if="visible"
       class="dd-modal__mask"
@@ -76,6 +76,10 @@ interface Props {
   width?: string | number
   showClose?: boolean
   closeOnClickModal?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -85,6 +89,8 @@ const props = withDefaults(defineProps<Props>(), {
   width: '600rpx',
   showClose: true,
   closeOnClickModal: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

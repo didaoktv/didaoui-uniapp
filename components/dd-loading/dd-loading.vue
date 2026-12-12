@@ -131,12 +131,12 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    border-color: rgba(245, 166, 35, 0.2);
+    border-color: rgba($dd-primary-500, 0.2);
     border-style: solid;
     border-width: 4rpx;
     border-top-color: var(--dd-loading-color);
     border-right-color: var(--dd-loading-color);
-    box-shadow: 0 0 12rpx rgba(245, 166, 35, 0.5);
+    box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.5);
     animation: dd-loading-spin 0.8s linear infinite;
   }
   .dd-loading__core--sm .dd-loading__spinner { border-width: 4rpx; }
@@ -149,7 +149,7 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
     margin: 0 6rpx;
     border-radius: 50%;
     background: var(--dd-loading-color);
-    box-shadow: 0 0 16rpx rgba(245, 166, 35, 0.6);
+    box-shadow: 0 0 16rpx rgba($dd-primary-500, 0.6);
     animation: dd-loading-bounce 1.2s ease-in-out infinite;
   }
 
@@ -174,7 +174,7 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
   &__text {
     color: var(--dd-text-secondary, #{$dd-text-secondary});
     font-size: $dd-font-size-body;
-    line-height: 1.4;
+    line-height: $dd-line-height-body;
   }
 }
 

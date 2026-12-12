@@ -1,6 +1,6 @@
 <template>
   <dd-portal>
-  <view class="dd-drawer">
+  <view class="dd-drawer" :class="customClass" :style="customStyle">
     <view
       class="dd-drawer__mask"
       :class="{ 'dd-drawer__mask--show': modelValue }"
@@ -55,6 +55,10 @@ interface Props {
   avatar?: string
   username?: string
   vipLevel?: string
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -65,6 +69,8 @@ const props = withDefaults(defineProps<Props>(), {
   avatar: '',
   username: '',
   vipLevel: '',
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -159,8 +165,8 @@ function onMaskClick() {
   width: 112rpx;
   height: 112rpx;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: var(--dd-surface-press, #{$dd-surface-press});
+  border: 4rpx solid var(--dd-text-glow, #{$dd-text-glow});
   overflow: hidden;
   @include dd-flex-center;
   flex-shrink: 0;
@@ -174,7 +180,7 @@ function onMaskClick() {
 .dd-drawer__avatar-fallback {
   font-size: 40rpx;
   color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dd-drawer__user {
@@ -192,7 +198,7 @@ function onMaskClick() {
 
 .dd-drawer__username {
   font-size: $dd-font-size-h3;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--dd-primary-contrast, #{$dd-primary-contrast});
   @include dd-ellipsis(1);
 }
@@ -201,14 +207,14 @@ function onMaskClick() {
   background: var(--dd-surface, #{$dd-surface});
   color: var(--dd-primary-400, #{$dd-primary-400});
   font-size: 20rpx;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2rpx 10rpx;
   border-radius: $dd-radius-sm;
 }
 
 .dd-drawer__level {
   font-size: $dd-font-size-caption;
-  color: rgba(10, 10, 10, 0.7);
+  color: rgba($dd-neutral-900, 0.7);
 }
 
 .dd-drawer__content {

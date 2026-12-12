@@ -960,8 +960,8 @@ defineExpose({
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f0f0f0;
-  color: #ff0000;
+  background-color: var(--dd-neutral-50, #{$dd-neutral-50});
+  color: var(--dd-error, #{$dd-error});
 }
 
 .dd-barcode__error-text {

@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-collapse">
+  <view class="dd-collapse" :class="customClass" :style="customStyle">
     <slot></slot>
   </view>
 </template>
@@ -13,11 +13,17 @@ type Model = Val | Val[]
 interface Props {
   modelValue?: Model
   accordion?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: () => [],
   accordion: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

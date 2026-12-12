@@ -1,6 +1,6 @@
 <template>
   <dd-portal>
-  <view class="dd-action-sheet">
+  <view class="dd-action-sheet" :class="customClass" :style="customStyle">
     <view
       class="dd-action-sheet__mask"
       :class="{ 'dd-action-sheet__mask--show': modelValue }"
@@ -60,6 +60,10 @@ interface Props {
   showCancel?: boolean
   cancelText?: string
   closeOnClickModal?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -70,6 +74,8 @@ const props = withDefaults(defineProps<Props>(), {
   showCancel: true,
   cancelText: '取消',
   closeOnClickModal: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -153,7 +159,7 @@ function onClose() {
     width: 72rpx;
     height: $dd-space-1;
     border-radius: $dd-radius-full;
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--dd-text-glow, #{$dd-text-glow});
     margin: $dd-space-1 auto $dd-space-2;
     opacity: 0.6;
   }
@@ -193,7 +199,7 @@ function onClose() {
 
   &__icon-text {
     font-size: 44rpx;
-    font-weight: 700;
+    font-weight: 600;
     color: $dd-color-white;
     line-height: 1;
   }

@@ -218,7 +218,7 @@ defineExpose({ close })
   &__label {
     font-size: $dd-font-size-body;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: $dd-line-height-body;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

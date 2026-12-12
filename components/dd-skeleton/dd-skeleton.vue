@@ -103,7 +103,7 @@ const lineWidths = computed(() => {
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.08),
+        var(--dd-interactive-hover, #{$dd-interactive-hover}),
         transparent
       );
       animation: dd-skeleton-shimmer 1.5s ease-in-out infinite;

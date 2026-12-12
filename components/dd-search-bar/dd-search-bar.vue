@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-search" :class="{ 'dd-search--disabled': disabled }">
+  <view class="dd-search" :class="[{ 'dd-search--disabled': disabled }, customClass]" :style="customStyle">
     <view
       class="dd-search__wrap"
       :class="{ 'dd-search__wrap--focus': isFocused, 'dd-search__wrap--square': !round }"
@@ -36,6 +36,10 @@ interface Props {
   showCancel?: boolean
   autofocus?: boolean
   disabled?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -45,6 +49,8 @@ const props = withDefaults(defineProps<Props>(), {
   showCancel: false,
   autofocus: false,
   disabled: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

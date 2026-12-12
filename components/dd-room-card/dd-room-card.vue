@@ -1,7 +1,8 @@
 <template>
   <view
     class="dd-room-card"
-    :class="[`dd-room-card--${view}`, `dd-room-card--${status}`, `dd-room-card--${type}`]"
+    :class="[`dd-room-card--${view}`, `dd-room-card--${status}`, `dd-room-card--${type}`, customClass]"
+    :style="customStyle"
     :hover-class="hoverable ? 'dd-room-card--press' : ''"
     :hover-stay-time="100"
     @click="onClick"
@@ -56,6 +57,10 @@ interface Props {
   capacity?: number | string
   time?: string
   hoverable?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -67,6 +72,8 @@ const props = withDefaults(defineProps<Props>(), {
   capacity: '',
   time: '',
   hoverable: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{ (e: 'click', val: { roomNo: string; status: string }): void }>()
@@ -133,7 +140,7 @@ function onClick() {
   font-size: $dd-font-size-h1;
   font-weight: $dd-font-weight-h1;
   color: var(--dd-text-primary, #{$dd-text-primary});
-  line-height: 1.2;
+  line-height: $dd-line-height-h1;
 }
 
 .dd-room-card__status {
@@ -176,9 +183,9 @@ function onClick() {
   border-radius: $dd-radius-sm;
   text {
     font-size: $dd-font-size-caption;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-    line-height: 1.6;
+    line-height: $dd-line-height-caption;
   }
 }
 
@@ -189,7 +196,7 @@ function onClick() {
   }
   .dd-room-card__dot {
     background: var(--dd-primary-400, #{$dd-primary-400});
-    box-shadow: 0 0 12rpx rgba(245, 166, 35, 0.6);
+    box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.6);
   }
   .dd-room-card__status-text {
     color: var(--dd-primary-400, #{$dd-primary-400});
@@ -202,7 +209,7 @@ function onClick() {
   }
   .dd-room-card__dot {
     background: var(--dd-accent-400, #{$dd-accent-400});
-    box-shadow: 0 0 12rpx rgba(45, 75, 160, 0.6);
+    box-shadow: 0 0 12rpx rgba($dd-accent-500, 0.6);
   }
   .dd-room-card__status-text {
     color: var(--dd-accent-300, #{$dd-accent-300});
@@ -238,7 +245,7 @@ function onClick() {
 
   &-text {
     font-size: $dd-font-size-body;
-    font-weight: 700;
+    font-weight: 600;
     color: $dd-color-white;
   }
 }
@@ -286,7 +293,7 @@ function onClick() {
 .dd-room-card--occupied.dd-room-card--list {
   .dd-room-card__dot {
     background: var(--dd-primary-400, #{$dd-primary-400});
-    box-shadow: 0 0 12rpx rgba(245, 166, 35, 0.6);
+    box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.6);
   }
   .dd-room-card__status-text {
     color: var(--dd-primary-400, #{$dd-primary-400});
@@ -296,7 +303,7 @@ function onClick() {
 .dd-room-card--reserved.dd-room-card--list {
   .dd-room-card__dot {
     background: var(--dd-accent-400, #{$dd-accent-400});
-    box-shadow: 0 0 12rpx rgba(45, 75, 160, 0.6);
+    box-shadow: 0 0 12rpx rgba($dd-accent-500, 0.6);
   }
   .dd-room-card__status-text {
     color: var(--dd-accent-300, #{$dd-accent-300});

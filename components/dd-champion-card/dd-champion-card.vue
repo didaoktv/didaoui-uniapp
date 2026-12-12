@@ -4,9 +4,9 @@
     :class="[`dd-champ--${variant}`, `dd-champ--rank${rank}`]"
     @click="onClick"
   >
-    <!-- PODIUM: 居中列, 头像按 rank 缩放, rank1 带弹跳皇冠 -->
+    <!-- PODIUM: 居中列, 头像按 rank 缩放, rank1 带弹跳奖章 -->
     <template v-if="variant === 'podium'">
-      <view v-if="rank === 1" class="dd-champ__crown">👑</view>
+      <view v-if="rank === 1" class="dd-champ__crown"><dd-icon name="medal" /></view>
       <view class="dd-champ__avatar" :style="avatarStyle">
         <image v-if="avatar" class="dd-champ__avatar-img" :src="avatar" mode="aspectFill" />
         <text v-else class="dd-champ__avatar-text">{{ initial }}</text>
@@ -46,6 +46,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import DdIcon from '../dd-icon/dd-icon.vue'
 
 interface Props {
   variant?: 'podium' | 'horizontal' | 'list'
@@ -109,6 +110,7 @@ function onClick() {
 .dd-champ__crown {
   font-size: 56rpx;
   line-height: 1;
+  color: var(--dd-medal-gold, #{$dd-medal-gold});
   animation: dd-champ-bounce 1.6s ease-in-out infinite;
 }
 
@@ -142,7 +144,7 @@ function onClick() {
 
 .dd-champ__avatar-text {
   font-size: $dd-font-size-h3;
-  font-weight: 700;
+  font-weight: 600;
   color: $dd-color-white;
 }
 
@@ -247,14 +249,14 @@ function onClick() {
 
 .dd-champ__rank-num {
   font-size: $dd-font-size-caption;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--dd-primary-contrast, #{$dd-primary-contrast});
   line-height: 1;
 }
 
 .dd-champ__rank-inline {
   font-size: $dd-font-size-h3;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--dd-medal-gold, #{$dd-medal-gold});
   flex-shrink: 0;
   width: $dd-size-icon-lg;

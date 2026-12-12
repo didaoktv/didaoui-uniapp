@@ -433,7 +433,7 @@ export default {
 /* a 标签默认效果 */
 ._a {
   padding: 1.5px 0 1.5px 0;
-  color: #366092;
+  color: var(--dd-link, #366092);
   word-break: break-all;
 }
 
@@ -457,11 +457,11 @@ export default {
 
 ._b,
 ._strong {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 ._code {
-  font-family: monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 ._del {
@@ -500,7 +500,7 @@ export default {
 ._h5,
 ._h6 {
   display: block;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 ._image {
@@ -561,7 +561,7 @@ export default {
 }
 
 ._th {
-  font-weight: bold;
+  font-weight: 600;
   text-align: center;
 }
 

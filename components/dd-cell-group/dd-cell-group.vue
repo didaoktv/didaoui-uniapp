@@ -1,5 +1,5 @@
 <template>
-  <view>
+  <view :class="customClass" :style="customStyle">
     <view
       v-if="title || $slots.title"
       class="dd-cell-group__title"
@@ -22,6 +22,10 @@ interface Props {
   border?: boolean
   /** 分节标题尺寸档，只影响标题排版，不向子 cell 传递 */
   size?: 'xs' | 'sm' | 'md' | 'lg'
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 withDefaults(defineProps<Props>(), {
@@ -29,6 +33,8 @@ withDefaults(defineProps<Props>(), {
   inset: false,
   border: true,
   size: 'md',
+  customClass: '',
+  customStyle: '',
 })
 </script>
 

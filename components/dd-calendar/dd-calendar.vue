@@ -1,9 +1,9 @@
 <template>
   <view class="dd-calendar">
     <view class="dd-calendar__head">
-      <view class="dd-calendar__nav" hover-class="dd-calendar__nav--press" @click="prevMonth">‹</view>
+      <view class="dd-calendar__nav" hover-class="dd-calendar__nav--press" @click="prevMonth"><dd-icon name="arrow-left" /></view>
       <text class="dd-calendar__title">{{ currentYear }}年{{ currentMonth + 1 }}月</text>
-      <view class="dd-calendar__nav" hover-class="dd-calendar__nav--press" @click="nextMonth">›</view>
+      <view class="dd-calendar__nav" hover-class="dd-calendar__nav--press" @click="nextMonth"><dd-icon name="arrow" /></view>
     </view>
 
     <view class="dd-calendar__week">
@@ -55,6 +55,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { daysInMonth, firstDayOfMonth, dateFormat, pad2 } from '../../libs/utils'
+import DdIcon from '../dd-icon/dd-icon.vue'
 
 interface DayCell {
   key: string
@@ -277,19 +278,19 @@ function onConfirm() {
 
 .dd-calendar__cell--today .dd-calendar__day {
   color: var(--dd-primary-400, #{$dd-primary-400});
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dd-calendar__cell--selected {
   background: var(--dd-gradient-primary, #{$dd-gradient-primary});
   .dd-calendar__day {
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
 .dd-calendar__cell--in-range {
-  background: rgba(245, 166, 35, 0.18);
+  background: rgba($dd-primary-500, 0.18);
   border-radius: 0;
 }
 
@@ -321,7 +322,7 @@ function onConfirm() {
   &--active {
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
     background: var(--dd-gradient-primary, #{$dd-gradient-primary});
-    font-weight: 700;
+    font-weight: 600;
   }
 
   &--press {
@@ -347,7 +348,7 @@ function onConfirm() {
   &--primary {
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
     background: var(--dd-gradient-primary, #{$dd-gradient-primary});
-    font-weight: 700;
+    font-weight: 600;
   }
 
   &--press {

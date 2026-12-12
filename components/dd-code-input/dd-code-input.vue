@@ -7,6 +7,7 @@
     <input
       class="dd-code-input__control"
       type="number"
+      :style="{ zIndex: zIndexConfig.base }"
       :value="modelValue"
       :maxlength="length"
       :focus="isFocus"
@@ -37,6 +38,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { sanitizeCode } from './code-input'
+import zIndexConfig from '../../libs/config/zIndex.js'
 
 interface Props {
   modelValue?: string
@@ -113,7 +115,6 @@ defineExpose({
     padding: 0;
     border: 0;
     opacity: 0;
-    z-index: 1;
   }
 
   &__cells {

@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-popover" :class="`dd-popover--${theme}`">
+  <view class="dd-popover" :class="[`dd-popover--${theme}`, customClass]" :style="customStyle">
     <view class="dd-popover__trigger" @click="onTriggerClick">
       <slot></slot>
     </view>
@@ -35,6 +35,10 @@ interface Props {
   closeOnClickAction?: boolean
   closeOnClickOverlay?: boolean
   offset?: number
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -44,6 +48,8 @@ const props = withDefaults(defineProps<Props>(), {
   closeOnClickAction: true,
   closeOnClickOverlay: true,
   offset: 16,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

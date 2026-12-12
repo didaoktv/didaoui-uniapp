@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-feature-grid" :style="gridStyle">
+  <view class="dd-feature-grid" :class="customClass" :style="[gridStyle, customStyle]">
     <view
       v-for="(item, index) in items"
       :key="itemKey ? item[itemKey] : index"
@@ -41,6 +41,10 @@ interface Props {
   iconKey?: string
   colorKey?: string
   itemKey?: string
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -51,6 +55,8 @@ const props = withDefaults(defineProps<Props>(), {
   iconKey: 'icon',
   colorKey: 'color',
   itemKey: '',
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

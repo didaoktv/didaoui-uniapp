@@ -81,8 +81,8 @@ function onClick(e: Event) {
   &__title {
     font-size: $dd-font-size-caption;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.4;
+    color: rgba($dd-color-white, 0.75);
+    line-height: $dd-line-height-caption;
   }
 
   &__value-row {
@@ -94,15 +94,15 @@ function onClick(e: Event) {
 
   &__prefix {
     font-size: $dd-font-size-h3;
-    font-weight: 700;
+    font-weight: 600;
     color: $dd-color-white;
   }
 
   &__value {
     font-size: $dd-font-size-h1;
-    font-weight: 800;
+    font-weight: 600;
     color: $dd-color-white;
-    line-height: 1.2;
+    line-height: $dd-line-height-h1;
   }
 
   &__trend {
@@ -123,16 +123,16 @@ function onClick(e: Event) {
     }
 
     &--down {
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba($dd-color-white, 0.8);
     }
   }
 
   &__footer {
     margin-top: $dd-space-3;
     padding-top: $dd-space-3;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba($dd-color-white, 0.15);
     font-size: $dd-font-size-caption;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba($dd-color-white, 0.7);
   }
 
   &--press {

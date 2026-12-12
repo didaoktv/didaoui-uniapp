@@ -23,7 +23,7 @@
         @click.stop="onCheck(item)"
       >
         <view class="dd-workorder-card__box" :class="{ 'dd-workorder-card__box--on': item.done }">
-          <text v-if="item.done" class="dd-workorder-card__box-check">✓</text>
+          <dd-icon v-if="item.done" name="checked" class="dd-workorder-card__box-check" />
         </view>
         <text class="dd-workorder-card__check-text" :class="{ 'dd-workorder-card__check-text--done': item.done }">
           {{ item.text }}
@@ -48,6 +48,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import DdIcon from '../dd-icon/dd-icon.vue'
 
 export interface ChecklistItem {
   id: string
@@ -137,10 +138,10 @@ function onClick() {
   padding: 2rpx 14rpx;
   border-radius: $dd-radius-sm;
 
-  &--service { color: var(--dd-primary-400, #{$dd-primary-400}); background: rgba(245, 166, 35, 0.12); }
-  &--repair { color: var(--dd-error-400, #{$dd-error-400}); background: rgba(229, 57, 53, 0.12); }
-  &--feedback { color: var(--dd-accent-300, #{$dd-accent-300}); background: rgba(45, 75, 160, 0.2); }
-  &--decoration { color: var(--dd-vip, #{$dd-vip-500}); background: rgba(156, 39, 176, 0.14); }
+  &--service { color: var(--dd-primary-400, #{$dd-primary-400}); background: rgba($dd-primary-500, 0.12); }
+  &--repair { color: var(--dd-error-400, #{$dd-error-400}); background: rgba($dd-error-500, 0.12); }
+  &--feedback { color: var(--dd-accent-300, #{$dd-accent-300}); background: rgba($dd-accent-500, 0.2); }
+  &--decoration { color: var(--dd-vip, #{$dd-vip-500}); background: rgba($dd-vip-500, 0.14); }
   &--todo { color: var(--dd-text-secondary, #{$dd-text-secondary}); background: var(--dd-glass-border, #{$dd-glass-border}); }
 }
 

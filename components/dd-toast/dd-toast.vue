@@ -201,7 +201,7 @@ const iconColor = computed(() => {
   &__msg {
     color: var(--dd-text-primary, #{$dd-text-primary});
     font-size: $dd-font-size-body;
-    line-height: 1.4;
+    line-height: $dd-line-height-body;
     text-align: center;
   }
 }

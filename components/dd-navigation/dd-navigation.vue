@@ -1,11 +1,14 @@
 <template>
   <view
     class="dd-nav"
-    :class="{
-      'dd-nav--fixed': fixed,
-      'dd-nav--border': border,
-    }"
-    :style="{ zIndex: zIndexConfig.sticky }"
+    :class="[
+      {
+        'dd-nav--fixed': fixed,
+        'dd-nav--border': border,
+      },
+      customClass,
+    ]"
+    :style="[{ zIndex: zIndexConfig.sticky }, customStyle]"
   >
     <view
       v-for="(item, index) in items"
@@ -42,6 +45,10 @@ interface Props {
   items?: NavItem[]
   fixed?: boolean
   border?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -49,6 +56,8 @@ const props = withDefaults(defineProps<Props>(), {
   items: () => [],
   fixed: true,
   border: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -102,7 +111,7 @@ function onSelect(index: number) {
     &--active {
       color: var(--dd-primary-400, #{$dd-primary-400});
       .dd-nav__icon {
-        text-shadow: 0 0 12px rgba(245, 166, 35, 0.5);
+        text-shadow: 0 0 12px rgba($dd-primary-500, 0.5);
       }
       .dd-nav__label {
         font-weight: 500;
@@ -129,7 +138,7 @@ function onSelect(index: number) {
 
   &__label {
     font-size: $dd-font-size-caption;
-    line-height: 1.2;
+    line-height: $dd-line-height-caption;
     @include dd-ellipsis(1);
   }
 }

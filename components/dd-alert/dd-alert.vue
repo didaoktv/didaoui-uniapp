@@ -148,22 +148,22 @@ function onMaskClick() {
 
     &--info {
       background: var(--dd-gradient-accent, #{$dd-gradient-accent});
-      box-shadow: 0 0 40rpx rgba(45, 75, 160, 0.4);
+      box-shadow: 0 0 40rpx rgba($dd-accent-500, 0.4);
     }
 
     &--success {
       background: var(--dd-gradient-success, #{$dd-gradient-success});
-      box-shadow: 0 0 40rpx rgba(76, 175, 80, 0.4);
+      box-shadow: 0 0 40rpx rgba($dd-success-500, 0.4);
     }
 
     &--warning {
       background: var(--dd-gradient-warning, #{$dd-gradient-warning});
-      box-shadow: 0 0 40rpx rgba(249, 168, 37, 0.4);
+      box-shadow: 0 0 40rpx rgba($dd-warning-500, 0.4);
     }
 
     &--error {
       background: var(--dd-gradient-error, #{$dd-gradient-error});
-      box-shadow: 0 0 40rpx rgba(229, 57, 53, 0.4);
+      box-shadow: 0 0 40rpx rgba($dd-error-500, 0.4);
     }
 
     &--confirm {
@@ -175,7 +175,7 @@ function onMaskClick() {
   &__icon-text {
     color: $dd-color-white;
     font-size: 56rpx;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 
@@ -237,7 +237,7 @@ function onMaskClick() {
 
     &--confirm {
       color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-      font-weight: 700;
+      font-weight: 600;
     }
   }
 }

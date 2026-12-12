@@ -386,7 +386,7 @@ defineExpose({
                 left: 0;
                 right: 0;
                 bottom: 0;
-                background-color: rgba(0, 0, 0, 0.3);
+                background-color: rgba($dd-color-black, 0.3);
                 @include dd-flex(row);
                 justify-content: center;
                 align-items: center;

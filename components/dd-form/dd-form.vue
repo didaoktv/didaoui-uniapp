@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-form">
+  <view class="dd-form" :class="customClass" :style="customStyle">
     <slot></slot>
   </view>
 </template>
@@ -21,6 +21,10 @@ interface Props {
   disabled?: boolean
   /** submit 校验失败时滚动到第一个错误字段 */
   scrollToError?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -30,6 +34,8 @@ const props = withDefaults(defineProps<Props>(), {
   labelWidth: '',
   disabled: false,
   scrollToError: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

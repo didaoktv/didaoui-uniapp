@@ -363,6 +363,7 @@ function onSubmit() {
 .dd-cart-bar__price {
   margin-left: $dd-space-1;
   color: var(--dd-error, #{$dd-error});
+  font-variant-numeric: tabular-nums;
 }
 
 .dd-cart-bar__suffix-label {

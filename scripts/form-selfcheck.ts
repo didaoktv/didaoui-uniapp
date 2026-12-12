@@ -3,6 +3,7 @@
 //       然后 node .check/scripts/form-selfcheck.js
 // 断言 runRules/isEmptyValue 的语义不变量：required/pattern/validator 三类规则、trigger 过滤、短路、message 兜底。
 import { runRules, isEmptyValue, type DdFieldRule } from '../components/dd-form/rules'
+import { getKeyboardPadding } from '../libs/keyboard'
 
 let failed = 0
 
@@ -95,6 +96,14 @@ async function main(): Promise<void> {
 
   // === 空规则集 ===
   await assertErr('', [], undefined, undefined, '空规则集直接通过')
+
+  // === getKeyboardPadding（dd-keyboard-avoid 纯逻辑） ===
+  assert(getKeyboardPadding(0) === 0, 'keyboardPadding: 无键盘为 0')
+  assert(getKeyboardPadding(300) === 300, 'keyboardPadding: 键盘高度直通')
+  assert(getKeyboardPadding(300, 20) === 320, 'keyboardPadding: 高度 + 偏移')
+  assert(getKeyboardPadding(0, 20) === 0, 'keyboardPadding: 无键盘时偏移不生效')
+  assert(getKeyboardPadding(-5) === 0, 'keyboardPadding: 负数高度归 0')
+  assert(getKeyboardPadding(NaN as any) === 0, 'keyboardPadding: NaN 兜底为 0')
 
   if (failed > 0) {
     throw new Error(`${failed} assertion(s) failed`)

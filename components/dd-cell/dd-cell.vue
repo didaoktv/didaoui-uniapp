@@ -9,7 +9,9 @@
         'dd-cell--borderless': !border,
         'dd-cell--clickable': clickableState,
       },
+      customClass,
     ]"
+    :style="customStyle"
     :hover-class="clickableState ? 'dd-cell--active' : ''"
     :hover-stay-time="100"
     @click="handleClick"
@@ -64,6 +66,10 @@ interface Props {
   url?: string
   linkType?: 'navigateTo' | 'redirectTo' | 'reLaunch' | 'switchTab'
   titleStyle?: string
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -81,6 +87,8 @@ const props = withDefaults(defineProps<Props>(), {
   url: '',
   linkType: 'navigateTo',
   titleStyle: '',
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{ (e: 'click', val: Event): void }>()

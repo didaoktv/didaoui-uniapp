@@ -190,7 +190,7 @@ function onConfirm() {
 @import '../../scss/mixins';
 
 :deep(.uni-picker-view-mask) {
-  background-image: linear-gradient(180deg, hsl(0deg 0% 9% / 95%), hsl(0deg 0% 9% / 60%)), linear-gradient(0deg, hsl(0deg 0% 9% / 95%), hsl(0deg 0% 9% / 60%));
+  background-image: linear-gradient(180deg, rgba($dd-neutral-800, 0.95), rgba($dd-neutral-800, 0.6)), linear-gradient(0deg, rgba($dd-neutral-800, 0.95), rgba($dd-neutral-800, 0.6));
 }
 .dd-dp {
   &__mask {

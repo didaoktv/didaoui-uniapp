@@ -84,7 +84,7 @@ function onToggle() {
   &__check {
     color: $dd-color-white;
     font-size: $dd-font-size-caption;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 

@@ -121,14 +121,14 @@ function onPlus() {
 
   &__icon {
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 
   &__value {
     text-align: center;
     color: var(--dd-text-primary, #{$dd-text-primary});
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     @include dd-ellipsis(1);
   }

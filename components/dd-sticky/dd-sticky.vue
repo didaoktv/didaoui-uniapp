@@ -2,8 +2,8 @@
   <view
     ref="rootRef"
     class="dd-sticky"
-    :class="{ 'dd-sticky--disabled': disabled }"
-    :style="stickyStyle"
+    :class="[{ 'dd-sticky--disabled': disabled }, customClass]"
+    :style="[stickyStyle, customStyle]"
   >
     <slot></slot>
   </view>
@@ -19,12 +19,18 @@ interface Props {
   offsetTop?: number // rpx
   zIndex?: number
   disabled?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   offsetTop: 0,
   zIndex: zIndexConfig.sticky,
   disabled: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{ (e: 'change', val: { isFixed: boolean; scrollTop: number }): void }>()
@@ -120,7 +126,6 @@ defineExpose({ isFixed })
 @import '../../scss/mixins';
 
 .dd-sticky {
-  font-family: $dd-font-body;
 
   &--disabled {
     position: static;

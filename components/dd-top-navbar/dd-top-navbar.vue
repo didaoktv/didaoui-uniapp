@@ -1,12 +1,15 @@
 <template>
   <view
     class="dd-topbar"
-    :class="{
-      'dd-topbar--fixed': fixed,
-      'dd-topbar--transparent': transparent,
-      'dd-topbar--border': border && !transparent,
-    }"
-    :style="{ zIndex: zIndexConfig.sticky }"
+    :class="[
+      {
+        'dd-topbar--fixed': fixed,
+        'dd-topbar--transparent': transparent,
+        'dd-topbar--border': border && !transparent,
+      },
+      customClass,
+    ]"
+    :style="[{ zIndex: zIndexConfig.sticky }, customStyle]"
   >
     <view
       v-if="fixed && statusBarHeight > 0"
@@ -52,6 +55,10 @@ interface Props {
   backText?: string
   placeholder?: boolean
   fallbackPath?: string
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -63,6 +70,8 @@ const props = withDefaults(defineProps<Props>(), {
   backText: '',
   placeholder: true,
   fallbackPath: '',
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{ (e: 'back'): void }>()
@@ -151,7 +160,7 @@ function onBack() {
     align-items: center;
     font-size: 56rpx;
     color: var(--dd-primary-400, #{$dd-primary-400});
-    text-shadow: 0 0 8px rgba(245, 166, 35, 0.4);
+    text-shadow: 0 0 8px rgba($dd-primary-500, 0.4);
   }
 
   &__back-text {
@@ -166,7 +175,7 @@ function onBack() {
     transform: translate(-50%, -50%);
     max-width: 50%;
     font-size: $dd-font-size-lead;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--dd-text-primary, #{$dd-text-primary});
     @include dd-ellipsis(1);
   }

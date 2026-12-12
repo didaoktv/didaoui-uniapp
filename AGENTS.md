@@ -66,6 +66,13 @@ function onClick(e: Event) {
 
 - 只消费 `scss/_variables.scss` 的 `$dd-*` token（全量 `!default`），**禁止硬编码色值/间距/圆角**；已知例外三处：qrcode 前景/背景（可扫描性）、1px 发丝线、画布像素尺寸（barcode/poster 的 10000px 遮罩、cropper/canvas 的导出像素）。
 - 颜色/背景/渐变/阴影/边框类 token **必须**写 `var(--dd-x, #{$dd-x})`（CSS 变量运行时可换肤，SCSS 值兜底）；纯几何 token（间距/圆角/字号/线宽）允许直接写 `$dd-x`（无换肤收益，加 var 只是噪音）。
+- **排版（字体规范，抖音设计语言）**：
+  - 字体族只用系统字体栈：`$dd-font-display` / `$dd-font-heading` / `$dd-font-body` 同为 `-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`，`$dd-font-mono` 为 `ui-monospace, "SF Mono", Menlo, Consolas, monospace`。**禁止引入 Google Fonts / `@font-face` / 品牌字体**（Noto / Playfair / JetBrains 等）。
+  - 根节点已在 `theme.scss` 的 `:root` 与 `page` 声明 `font-family: $dd-font-body`，组件**继承即可、不重复设** `font-family`。
+  - 字重仅 **400 / 500 / 600** 三档，**禁止 700 / 800 / 900**（伪加粗糊字）；字号只取偶数档 `$dd-font-size-*`（10–32px）；行高用固定值 `$dd-line-height-*`（均对齐 4px 栅格 = 8rpx 倍数），**禁止无单位倍率**（如 `1.6`）。
+  - 成套文本样式用 `@include dd-text-style($tier, $family)` 一次绑定字号 / 字重 / 行高，避免手写错配。
+  - 金额、序号、时长等**需列对齐**的数字用 `@include dd-num-tabular`（`font-variant-numeric: tabular-nums`），防止数值变化时跳动。
+  - 改动字体 token 或组件排版后跑 `scripts/typography-selfcheck.ts`。
 - 组件 `<style scoped>` 头部固定两行 `@import '../../scss/variables'` + `'../../scss/mixins'`；**禁止 `@import '../../scss/dd-shared'`**（旧 uview 工具类会在每个 scoped 块里重复发射）。
 - 三层主题：SCSS 编译期覆盖（消费者先声明变量再引入）→ CSS 变量运行时 → `scss/theme.scss` 发射 `:root`/`page` 默认值，`.dark`/`.light` 类只声明 delta（定义于 `_theme-tokens.scss`）。**新增主题 = 纯 delta 覆盖，零组件改动**；改主题 token 或组件消费后必须跑 `scripts/theme-selfcheck.ts`（组件消费 ⊆ 发射、明暗翻转等断言）。
 - 新算法/纯逻辑类改动跑对应自检：`scripts/qr-selfcheck.ts`、`scripts/form-selfcheck.ts`；自检脚本保持 assert 风格、无框架依赖。
@@ -85,7 +92,7 @@ function onClick(e: Event) {
 npx tsc scripts/theme-selfcheck.ts --module commonjs --target es2020 --lib "es2020,dom" --outDir .check --skipLibCheck && node .check/theme-selfcheck.js
 ```
 
-  同法替换为 `zindex-selfcheck` / `form-selfcheck` / `qr-selfcheck` / `car-plate-selfcheck` / `size-selfcheck` / `package-sku-selfcheck`。
+  同法替换为 `zindex-selfcheck` / `form-selfcheck` / `qr-selfcheck` / `car-plate-selfcheck` / `size-selfcheck` / `package-sku-selfcheck` / `typography-selfcheck`。
 - **发布只走 GitHub Actions**：推送 `v*` tag 自动对齐版本号并发布；**禁止手动 `npm publish`**（npm 不允许同版本重复发布，手动先行会弄炸 CI 发布）。
 - **package.json version 与最新发版 tag 同步**：每次打 `v*` tag 发版时，把 `package.json` 的 `version` 同步改为该 tag 对应数字（如 v1.4.0 → `"version": "1.4.0"`）；CI 发布时会以 tag 为准覆写，仓库内同步仅为保持源码可读。
 - `prepublishOnly` 会校验 `publishConfig.access === public`，勿移除。
@@ -93,6 +100,6 @@ npx tsc scripts/theme-selfcheck.ts --module commonjs --target es2020 --lib "es20
 
 ## 指针
 
-- Agent 快速索引：[`llms.txt`](./llms.txt)（llmstxt.org 约定；102 个组件清单、关键 API、易混组件选型速查）。新增/删除组件时同步该文件对应条目。
+- Agent 快速索引：[`llms.txt`](./llms.txt)（llmstxt.org 约定；112 个组件清单、关键 API、易混组件选型速查）。新增/删除组件时同步该文件对应条目。
 - 文档站与可视化调试：`../DidaoUI-uniapp-docs`（`npm run dev:h5` 起 h5-demo，vite alias 指向本库源码）；新组件/新 demo 在该仓库补页面。
 - 设计 token 数据源：`.design_library/didao-ktv/css.json`；组件承接性/补齐决策见 [`../ktv-system/docs/调研报告/DidaoUI组件承接性评估-20260822.md`](../ktv-system/docs/调研报告/DidaoUI组件承接性评估-20260822.md)

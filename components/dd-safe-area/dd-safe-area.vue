@@ -8,8 +8,8 @@
 import { computed, onMounted, ref } from 'vue'
 
 interface Props {
-  /** 占位方向：top 顶部（状态栏/刘海）/ bottom 底部（Home 条） */
-  position?: 'top' | 'bottom'
+  /** 占位方向：top 顶部（状态栏/刘海）/ bottom 底部（Home 条）/ both 上下一次给 */
+  position?: 'top' | 'bottom' | 'both'
   /** 可选背景色，如自定义导航栏同色 */
   background?: string
 }
@@ -30,8 +30,9 @@ onMounted(() => {
 
 const rootStyle = computed(() => {
   const bg = props.background ? `background:${props.background};` : ''
-  // 仅 top 且拿到非零 inset 时注入 height；env 在该端为 0，不会叠加
-  if (props.position === 'top' && topInset.value > 0) return `${bg}height:${topInset.value}px;`
+  // top / both 且拿到非零 inset 时注入 height；env 在该端为 0，不会叠加
+  const needTop = props.position === 'top' || props.position === 'both'
+  if (needTop && topInset.value > 0) return `${bg}height:${topInset.value}px;`
   return bg
 })
 </script>
@@ -53,6 +54,13 @@ const rootStyle = computed(() => {
     // 小程序/App 由 JS 注入 height；H5 无 inset 时退回 env
     padding-top: constant(safe-area-inset-top);
     padding-top: env(safe-area-inset-top);
+  }
+
+  &--both {
+    padding-top: constant(safe-area-inset-top);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 </style>

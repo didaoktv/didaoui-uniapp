@@ -90,7 +90,6 @@ const visible = computed(() => {
   }
 
   &__txt {
-    font-family: $dd-font-body;
     font-weight: 500;
     color: $dd-color-white;
     line-height: 1;

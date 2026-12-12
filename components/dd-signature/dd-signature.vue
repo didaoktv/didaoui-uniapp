@@ -512,7 +512,7 @@ defineExpose({
 			width: 60rpx;
 			height: 60rpx;
 			border-radius: 50%;
-			border: 2px solid var(--dd-border-default, #{$dd-border-default});
+			border: 4rpx solid var(--dd-border-default, #{$dd-border-default});
 			cursor: pointer;
 			
 			&--active {

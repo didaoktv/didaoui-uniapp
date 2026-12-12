@@ -18,6 +18,8 @@
 :root {
   @include dd-theme($dd-vars-base);
   @include dd-theme($dd-theme-dark);
+  // 根节点统一设置系统字体，沿节点树继承进各组件（组件内无需重复声明字体族）
+  font-family: $dd-font-body;
 }
 
 // 平台提示类弹层补丁：uni 的 showModal/showToast/showActionSheet 在 H5 固定 z-index 999，
@@ -105,6 +107,8 @@ uni-actionsheet {
 page {
   @include dd-theme($dd-vars-base);
   @include dd-theme($dd-theme-dark);
+  // 小程序无 :root，page 即根节点，统一系统字体
+  font-family: $dd-font-body;
 }
 /* #endif */
 

@@ -155,14 +155,14 @@ function onDayTap(day: WeekDay): void {
     font-size: $dd-font-size-body;
     font-weight: 600;
     color: var(--dd-text-primary, #{$dd-text-primary});
-    line-height: 1.3;
+    line-height: $dd-line-height-body;
     letter-spacing: 0.5rpx;
   }
 
   &__end {
     font-size: $dd-font-size-overline;
     color: var(--dd-text-tertiary, #{$dd-text-tertiary});
-    line-height: 1.4;
+    line-height: $dd-line-height-overline;
     margin-top: 2rpx;
   }
 }

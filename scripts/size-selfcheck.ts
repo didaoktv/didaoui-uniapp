@@ -34,7 +34,7 @@ function assert(cond: boolean, msg: string): void {
 // ---------- 1) 范围组件控件高度零魔数 ----------
 const SCOPE: string[] = [
   'components/dd-button/dd-button.vue',
-  'components/dd-capsule-button/dd-capsule-button.vue',
+  'components/dd-navbar-capsule/dd-navbar-capsule.vue',
   'components/dd-empty-state/dd-empty-state.vue',
   'components/dd-input/dd-input.vue',
   'components/dd-search-bar/dd-search-bar.vue',

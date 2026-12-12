@@ -168,7 +168,6 @@ const onOpenTypeError = (e: any) => emit("error", e);
   box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: $dd-radius-md;
-  font-family: $dd-font-body;
   white-space: nowrap;
   user-select: none;
   height: $dd-size-control-md;

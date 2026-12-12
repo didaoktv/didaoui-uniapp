@@ -58,20 +58,20 @@ function onToggle() {
     transform: translateY(-50%);
     background: $dd-color-white;
     border-radius: 50%;
-    box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2rpx 6rpx rgba($dd-color-black, 0.3);
     @include dd-transition(left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1));
   }
 
   // off
   background: var(--dd-surface-container-high, #{$dd-surface-container-high});
   border: 1px solid var(--dd-glass-border, #{$dd-glass-border});
-  box-shadow: inset 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 2rpx 6rpx rgba($dd-color-black, 0.3);
 
   // on
   &--on {
     background: var(--dd-gradient-primary, #{$dd-gradient-primary});
     border-color: rgba($dd-primary-300, 0.5);
-    box-shadow: var(--dd-shadow-glow-gold-lg, #{$dd-shadow-glow-gold-lg}), inset 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+    box-shadow: var(--dd-shadow-glow-gold-lg, #{$dd-shadow-glow-gold-lg}), inset 0 2rpx 6rpx rgba($dd-color-black, 0.1);
   }
 
   &--disabled {

@@ -236,6 +236,7 @@ function onCardTap(item: DdOrderItem): void {
   // 不拦横向滑动
   pointer-events: none;
   color: var(--dd-text-primary, #{$dd-text-primary});
+  font-variant-numeric: tabular-nums;
 }
 
 .dd-order-list__amount-count {

@@ -5,6 +5,7 @@
       `dd-goods-card--${layout}`,
       `dd-goods-card--${size}`,
       { 'dd-goods-card--disabled': disabled },
+      customClass,
     ]"
     :style="customStyle"
     :hover-class="hoverable ? 'dd-goods-card--hover' : ''"
@@ -104,6 +105,8 @@ interface Props {
   thumbMode?: string
   /** 是否启用按压反馈 */
   hoverable?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
   /** 自定义根节点样式 */
   customStyle?: string
 }
@@ -123,6 +126,7 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   thumbMode: 'aspectFill',
   hoverable: true,
+  customClass: '',
   customStyle: '',
 })
 
@@ -178,7 +182,7 @@ function onClick(e: Event) {
 
     &-text {
       font-size: 40rpx;
-      font-weight: bold;
+      font-weight: 600;
       line-height: 1;
     }
 
@@ -198,7 +202,7 @@ function onClick(e: Event) {
     );
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
     font-size: 20rpx;
-    line-height: 1.4;
+    line-height: $dd-line-height-overline;
   }
 
   &__body {
@@ -221,7 +225,7 @@ function onClick(e: Event) {
     color: var(--dd-text-primary, #{$dd-text-primary});
     font-size: 28rpx;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: $dd-line-height-body;
     @include dd-ellipsis;
   }
 
@@ -229,7 +233,7 @@ function onClick(e: Event) {
     margin-top: $dd-space-1;
     color: var(--dd-text-secondary, #{$dd-text-secondary});
     font-size: 24rpx;
-    line-height: 1.4;
+    line-height: $dd-line-height-caption;
     // 单行省略：给价格行（现价+划线价）留足横向空间，避免挤出右侧操作位
     @include dd-ellipsis;
   }
@@ -249,6 +253,7 @@ function onClick(e: Event) {
     align-items: baseline;
     color: var(--dd-error-400, #{$dd-error-400});
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   &__price-origin {

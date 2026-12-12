@@ -1,9 +1,20 @@
 <template>
   <!-- 内容经 portal 提升到页面根节点：popup 可安全嵌套进另一弹层/transform 祖先，不被其劫持 fixed 定位（详见 dd-portal 组件） -->
   <dd-portal>
-  <view class="dd-popup" :style="{ '--dd-popup-duration': `${props.duration}s` }">
+  <view :class="['dd-popup', customClass]" :style="[{ '--dd-popup-duration': `${props.duration}s` }, customStyle]">
+    <!-- 原生组件层级兜底：仅小程序端遮罩换 cover-view（面板富内容仍依赖同层渲染，见文档） -->
+    <!-- #ifdef MP -->
+    <cover-view
+      v-if="visible && overlay && useCover"
+      class="dd-popup__overlay"
+      :class="{ 'dd-popup__overlay--show': showClass }"
+      :style="{ zIndex: overlayZIndex }"
+      @click="onOverlayClick"
+      @touchmove.stop.prevent="noop"
+    ></cover-view>
+    <!-- #endif -->
     <view
-      v-if="visible && overlay"
+      v-if="visible && overlay && !useCover"
       class="dd-popup__overlay"
       :class="{ 'dd-popup__overlay--show': showClass }"
       :style="{ zIndex: overlayZIndex }"
@@ -50,6 +61,14 @@ interface Props {
   width?: string
   height?: string
   closeOnClickOverlay?: boolean
+  /** 原生组件层级兜底：开启且 nativeComponents 非空时，小程序端遮罩改用 cover-view（面板富内容仍依赖同层渲染） */
+  nativeSafe?: boolean
+  /** 当前页存在的原生组件类型，如 ['video','map'] */
+  nativeComponents?: string[]
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -65,6 +84,10 @@ const props = withDefaults(defineProps<Props>(), {
   width: '',
   height: '',
   closeOnClickOverlay: true,
+  nativeSafe: false,
+  nativeComponents: () => [],
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -79,6 +102,16 @@ const emit = defineEmits<{
 
 const overlayZIndex = zIndexConfig.overlay
 const panelZIndex = zIndexConfig.popup
+
+// 是否启用 cover-view 兜底（仅小程序端）
+const useCover = computed(() => {
+  // #ifdef MP
+  return props.nativeSafe && props.nativeComponents.length > 0
+  // #endif
+  // #ifndef MP
+  return false
+  // #endif
+})
 
 const panelStyle = computed(() => {
   const s: Record<string, string> = {

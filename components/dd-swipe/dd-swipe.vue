@@ -136,7 +136,7 @@ defineExpose({ jumpTo, current })
     width: 12rpx;
     height: 12rpx;
     border-radius: $dd-radius-full;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba($dd-color-white, 0.5);
     @include dd-transition(background 0.3s ease);
 
     &--active {

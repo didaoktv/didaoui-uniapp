@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-sidebar">
+  <view class="dd-sidebar" :class="customClass" :style="customStyle">
     <slot></slot>
   </view>
 </template>
@@ -10,10 +10,16 @@ import { computed, provide, ref } from 'vue'
 interface Props {
   /** 当前选中项的索引（v-model） */
   modelValue?: number
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: 0,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{

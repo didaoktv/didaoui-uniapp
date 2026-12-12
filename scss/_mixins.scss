@@ -161,6 +161,70 @@
   user-select: none;
 }
 
+// 排版档位：字体族 + 字号 + 字重 + 行高 一次绑定
+// 抖音规范：偶数字号 / 行高对齐 4px 栅格 / 字重仅 400·500·600
+// 用法：@include dd-text-style;              // 正文 body
+//       @include dd-text-style(h3);         // 三级标题
+//       @include dd-text-style(mono, mono); // 等宽数字（字体族切 $dd-font-mono）
+// $tier: display|h1|h2|h3|h4|body|lead|caption|overline|mono；$family: body|heading|display|mono
+@mixin dd-text-style($tier: body, $family: body) {
+  $sizes: (
+    display: $dd-font-size-display,
+    h1: $dd-font-size-h1,
+    h2: $dd-font-size-h2,
+    h3: $dd-font-size-h3,
+    h4: $dd-font-size-h4,
+    body: $dd-font-size-body,
+    lead: $dd-font-size-lead,
+    caption: $dd-font-size-caption,
+    overline: $dd-font-size-overline,
+    mono: $dd-font-size-mono
+  );
+  $weights: (
+    display: $dd-font-weight-display,
+    h1: $dd-font-weight-h1,
+    h2: $dd-font-weight-h2,
+    h3: $dd-font-weight-h3,
+    h4: $dd-font-weight-h4,
+    body: $dd-font-weight-body,
+    lead: $dd-font-weight-lead,
+    caption: $dd-font-weight-caption,
+    overline: $dd-font-weight-overline,
+    mono: $dd-font-weight-mono
+  );
+  $lines: (
+    display: $dd-line-height-display,
+    h1: $dd-line-height-h1,
+    h2: $dd-line-height-h2,
+    h3: $dd-line-height-h3,
+    h4: $dd-line-height-h4,
+    body: $dd-line-height-body,
+    lead: $dd-line-height-lead,
+    caption: $dd-line-height-caption,
+    overline: $dd-line-height-overline,
+    mono: $dd-line-height-mono
+  );
+  // 字体族用 @if（字体栈是逗号列表，放进 map 值会被误当分隔符）
+  @if $family == mono {
+    font-family: $dd-font-mono;
+  } @else if $family == heading {
+    font-family: $dd-font-heading;
+  } @else if $family == display {
+    font-family: $dd-font-display;
+  } @else {
+    font-family: $dd-font-body;
+  }
+  font-size: map-get($sizes, $tier);
+  font-weight: map-get($weights, $tier);
+  line-height: map-get($lines, $tier);
+}
+
+// 等宽数字：金额 / 序号 / 时长竖向与滚动对齐不跳动
+@mixin dd-num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
 // 缺图文字占位底色：6 档主题基色 + 各自 contrast 文字色（配套 libs/utils.ts 的 AVATAR_HUES，
 // 随机命中其一；运行时可换肤，明暗主题自动跟随）
 @mixin dd-avatar-colors {

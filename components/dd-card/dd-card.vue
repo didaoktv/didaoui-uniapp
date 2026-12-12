@@ -208,7 +208,7 @@ function onFootClick(e: Event) {
 
   // active glow 色走行内 style（rootStyle），这里只管 border
   &--active {
-    border: 2px solid var(--dd-primary, #{$dd-primary});
+    border: 4rpx solid var(--dd-primary, #{$dd-primary});
   }
 
   // full: 通栏铺满，消除外边距

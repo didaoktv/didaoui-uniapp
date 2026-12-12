@@ -4,7 +4,9 @@
     :class="[
       `dd-list-cell--${size}`,
       { 'dd-list-cell--link': isLink || arrow, 'dd-list-cell--borderless': borderless },
+      customClass,
     ]"
+    :style="customStyle"
     :hover-class="isLink || arrow ? 'dd-list-cell--active' : ''"
     :hover-stay-time="100"
     @click="onClick"
@@ -46,6 +48,10 @@ interface Props {
   arrow?: boolean
   isLink?: boolean
   borderless?: boolean
+  /** 根节点自定义类名 */
+  customClass?: string
+  /** 根节点自定义样式 */
+  customStyle?: Record<string, string | number> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -57,6 +63,8 @@ const props = withDefaults(defineProps<Props>(), {
   arrow: false,
   isLink: false,
   borderless: false,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{ (e: 'click', val: Event): void }>()

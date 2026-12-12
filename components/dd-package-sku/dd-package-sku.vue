@@ -244,7 +244,7 @@ defineExpose({ open, close, reset })
   &__title {
     padding: 30rpx 0 10rpx;
     font-size: 32rpx;
-    font-weight: bold;
+    font-weight: 600;
     color: var(--dd-text-primary, #{$dd-text-primary});
   }
 
@@ -270,7 +270,7 @@ defineExpose({ open, close, reset })
 
       &__text {
         font-size: 56rpx;
-        font-weight: bold;
+        font-weight: 600;
         line-height: 1;
       }
 
@@ -295,7 +295,7 @@ defineExpose({ open, close, reset })
         &__value {
           font-size: 36rpx;
           color: var(--dd-error-400, #{$dd-error-400});
-          font-weight: bold;
+          font-weight: 600;
         }
 
         // 划线原价（样式对齐 dd-goods-card / dd-goods-sku）

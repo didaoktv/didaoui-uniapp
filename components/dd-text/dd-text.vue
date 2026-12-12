@@ -187,7 +187,7 @@ const props = withDefaults(defineProps<Props>(), {
     block: false,
     lines: '',
     color: '',
-    size: 15,
+    size: 14,
     iconStyle: () => ({ fontSize: '30rpx' }),
     decoration: 'none',
     margin: 0,

@@ -179,6 +179,7 @@ function onClick(item: BillItem, index: number) {
   font-weight: $dd-font-weight-lead;
   color: var(--dd-text-primary, #{$dd-text-primary});
   font-family: $dd-font-mono;
+  font-variant-numeric: tabular-nums;
 }
 
 .dd-bill-detail__empty {
@@ -218,6 +219,7 @@ function onClick(item: BillItem, index: number) {
   font-size: $dd-font-size-caption;
   color: var(--dd-text-secondary, #{$dd-text-secondary});
   font-family: $dd-font-mono;
+  font-variant-numeric: tabular-nums;
 }
 
 .dd-bill-detail__total-left {
@@ -237,6 +239,7 @@ function onClick(item: BillItem, index: number) {
   font-weight: $dd-font-weight-h3;
   color: var(--dd-primary-400, #{$dd-primary-400});
   font-family: $dd-font-mono;
+  font-variant-numeric: tabular-nums;
 }
 
 .dd-bill-detail__status {
@@ -244,11 +247,11 @@ function onClick(item: BillItem, index: number) {
   padding: 2rpx 12rpx;
   border-radius: $dd-radius-sm;
 
-  &--unpaid { color: var(--dd-warning-400, #{$dd-warning-400}); background: rgba(249, 168, 37, 0.12); }
-  &--paid { color: var(--dd-success-400, #{$dd-success-400}); background: rgba(76, 175, 80, 0.12); }
-  &--refunding { color: var(--dd-info-400, #{$dd-info-400}); background: rgba(0, 188, 212, 0.12); }
-  &--refunded { color: var(--dd-warning-400, #{$dd-warning-400}); background: rgba(249, 168, 37, 0.12); }
-  &--cancelled { color: var(--dd-text-tertiary, #{$dd-text-tertiary}); background: rgba(255, 255, 255, 0.08); }
+  &--unpaid { color: var(--dd-warning-400, #{$dd-warning-400}); background: rgba($dd-warning-500, 0.12); }
+  &--paid { color: var(--dd-success-400, #{$dd-success-400}); background: rgba($dd-success-500, 0.12); }
+  &--refunding { color: var(--dd-info-400, #{$dd-info-400}); background: rgba($dd-info-500, 0.12); }
+  &--refunded { color: var(--dd-warning-400, #{$dd-warning-400}); background: rgba($dd-warning-500, 0.12); }
+  &--cancelled { color: var(--dd-text-tertiary, #{$dd-text-tertiary}); background: var(--dd-interactive-hover, #{$dd-interactive-hover}); }
 }
 
 .dd-bill-detail__actions {

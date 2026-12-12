@@ -219,7 +219,7 @@ const lineStyle = computed(() => ({
 
   &__circle-text {
     font-size: var(--dd-step-font-size);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 
@@ -247,7 +247,7 @@ const lineStyle = computed(() => ({
     margin-top: $dd-space-1;
     font-size: var(--dd-step-font-size);
     color: var(--dd-text-tertiary, #{$dd-text-tertiary});
-    line-height: 1.4;
+    line-height: $dd-line-height-caption;
   }
 }
 </style>

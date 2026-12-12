@@ -216,7 +216,7 @@ function onMouseDown(e: any) {
     font-size: $dd-font-size-caption;
     font-weight: 600;
     color: var(--dd-primary-300, #{$dd-primary-300});
-    line-height: 1.2;
+    line-height: $dd-line-height-caption;
   }
 
   &--disabled {
