@@ -71,10 +71,10 @@ import { DdButton, DdInput } from '@didaoktv/didaoui-uniapp'
 
 ### 字体
 
-- 主字体: 'Noto Sans SC', sans-serif
-- 展示字体: 'Playfair Display', serif
-- 等宽字体: 'JetBrains Mono', monospace
-- 字号阶梯: 24 / 28 / 32 / 36 / 40 / 48 / 64 rpx（1px=2rpx，对应设计稿 12~32px）
+- 字体族: 统一使用系统字体栈 `-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（不打包/联网加载品牌字体）
+- 等宽字体: `ui-monospace, "SF Mono", Menlo, Consolas, monospace`
+- 字重: 仅 400 / 500 / 600 三档（不使用 700+ 伪加粗）
+- 字号阶梯: 20 / 24 / 28 / 32 / 36 / 40 / 48 / 64 rpx（1px=2rpx，对应设计稿 10~32px 偶数档），行高统一固定 rpx 并对齐 4px 栅格
 
 ### 圆角
 
