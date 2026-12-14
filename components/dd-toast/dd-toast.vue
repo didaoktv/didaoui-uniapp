@@ -194,8 +194,7 @@ const iconColor = computed(() => {
     height: $dd-size-icon-lg;
     border: 4rpx solid var(--dd-border-default, #{$dd-border-default});
     border-top-color: var(--dd-primary-400, #{$dd-primary-400});
-    border-radius: 50%;
-    animation: dd-toast-spin 0.8s linear infinite;
+    @include dd-spinner;
   }
 
   &__msg {
@@ -206,9 +205,5 @@ const iconColor = computed(() => {
   }
 }
 
-@keyframes dd-toast-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@include dd-spinner-keyframes;
 </style>

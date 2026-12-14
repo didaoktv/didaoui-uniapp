@@ -45,8 +45,7 @@ withDefaults(defineProps<Props>(), {
 .dd-cell-group {
   background: var(--dd-bg-elevated, #{$dd-bg-elevated});
 
-  :deep(.dd-cell:last-child),
-  :deep(.dd-list-cell:last-child) {
+  :deep(.dd-cell:last-child) {
     &::after {
       display: none;
     }

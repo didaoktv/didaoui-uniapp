@@ -225,6 +225,38 @@
   font-feature-settings: "tnum";
 }
 
+// 浮层遮罩（dim mask）：把库里「overlay-strong 底色（+H5 背景模糊）」的遮罩方言收敛为两档。
+// 只负责视觉（底色 / 模糊）；position / inset / opacity / visibility / transition / pointer-events
+// 与各浮层显隐交互强相关，仍由组件自持。模糊值可传参（popup 8px、loading 8rpx）。
+@mixin dd-mask-strong {
+  background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
+}
+
+@mixin dd-mask-glass($blur: 8px) {
+  @include dd-mask-strong;
+  /* #ifdef H5 */
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  /* #endif */
+}
+
+// 旋转加载圈：各组件 spinner 的公共「圆形 + 匀速旋转」声明。
+// 尺寸 / 边框宽 / 边框色 / 阴影差异大，由各组件自持，不进 mixin。
+// 用法：.dd-x__spinner { @include dd-spinner; }   // 缺省 0.8s；按钮转得快传 0.6s
+@mixin dd-spinner($duration: 0.8s) {
+  border-radius: 50%;
+  animation: dd-spin $duration linear infinite;
+}
+
+// 配套 keyframes 的「唯一写一处」源。scoped 会按组件 hash 重命名并同步改写 animation 引用，
+// 因此每个 <style scoped> 顶层 @include 一次即可；不能塞进共享文件（会被每个 scoped 块重复发射，
+// 见 AGENTS.md：禁 dd-shared）。改名会与各组件内所有 `animation: dd-spin` 引用一致联动。
+@mixin dd-spinner-keyframes {
+  @keyframes dd-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
 // 缺图文字占位底色：6 档主题基色 + 各自 contrast 文字色（配套 libs/utils.ts 的 AVATAR_HUES，
 // 随机命中其一；运行时可换肤，明暗主题自动跟随）
 @mixin dd-avatar-colors {

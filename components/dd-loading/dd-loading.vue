@@ -86,11 +86,7 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
   &__mask {
     position: absolute;
     inset: 0;
-    background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
-    /* #ifdef H5 */
-    backdrop-filter: blur(8rpx);
-    -webkit-backdrop-filter: blur(8rpx);
-    /* #endif */
+    @include dd-mask-glass(8rpx);
   }
 
   &__box {
@@ -130,14 +126,13 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
   &__spinner {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
+    @include dd-spinner;
     border-color: rgba($dd-primary-500, 0.2);
     border-style: solid;
     border-width: 4rpx;
     border-top-color: var(--dd-loading-color);
     border-right-color: var(--dd-loading-color);
     box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.5);
-    animation: dd-loading-spin 0.8s linear infinite;
   }
   .dd-loading__core--sm .dd-loading__spinner { border-width: 4rpx; }
   .dd-loading__core--md .dd-loading__spinner { border-width: 6rpx; }
@@ -178,9 +173,7 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
   }
 }
 
-@keyframes dd-loading-spin {
-  to { transform: rotate(360deg); }
-}
+@include dd-spinner-keyframes;
 @keyframes dd-loading-bounce {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.6; }
   40% { transform: scale(1); opacity: 1; }

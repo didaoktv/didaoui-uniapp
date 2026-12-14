@@ -1,13 +1,18 @@
 <template>
   <view
     class="dd-tabbar-item"
-    :class="{ 'dd-tabbar-item--pill': !!pillBg }"
+    :class="{
+      'dd-tabbar-item--pill': !!pillBg,
+      'dd-tabbar-item--indicator': indicatorOn,
+      'dd-tabbar-item--active': isActive,
+    }"
     :style="{
       color: isActive ? activeColor : inactiveColor,
       backgroundColor: isActive && pillBg ? pillBg : 'transparent',
     }"
     @click="onClick"
   >
+    <view v-if="showIndicator" class="dd-tabbar-item__indicator"></view>
     <view class="dd-tabbar-item__icon-wrap">
       <slot name="icon" :active="isActive">
         <dd-icon :name="icon" class="dd-tabbar-item__icon" />
@@ -59,6 +64,9 @@ const inactiveColor = computed(() =>
 )
 // 父级配置了 activeBg 时，整项按胶囊块渲染，选中态铺底色
 const pillBg = computed(() => (ctx?.activeBg ? ctx.activeBg.value : ''))
+// 父级开启 indicator 时，激活项顶部显示渐变指示条 + 图标辉光
+const indicatorOn = computed(() => !!(ctx?.indicator && ctx.indicator.value))
+const showIndicator = computed(() => indicatorOn.value && isActive.value)
 
 function onClick() {
   ctx?.onItemClick(identity.value)
@@ -76,6 +84,7 @@ function onClick() {
   flex-direction: column;
   gap: $dd-space-1;
   box-sizing: border-box;
+  position: relative;
   @include dd-transition(color 0.3s, background-color 0.3s);
 
   // 胶囊块：父级给了 activeBg 时启用，选中态铺底色形成托底胶囊
@@ -130,6 +139,29 @@ function onClick() {
     height: $dd-space-2;
     border-radius: 50%;
     background: var(--dd-error, #{$dd-error});
+  }
+
+  // 顶部渐变指示条（源自 dd-navigation）
+  &__indicator {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: $dd-space-5;
+    height: $dd-space-1;
+    border-radius: 0 0 $dd-radius-sm $dd-radius-sm;
+    background: var(--dd-gradient-primary-h, #{$dd-gradient-primary-h});
+    box-shadow: var(--dd-shadow-glow-gold-sm, #{$dd-shadow-glow-gold-sm});
+  }
+
+  // 开启 indicator 时的激活辉光（图标 text-shadow + 文案加粗）
+  &--active.dd-tabbar-item--indicator {
+    .dd-tabbar-item__icon {
+      text-shadow: 0 0 12px rgba($dd-primary-500, 0.5);
+    }
+    .dd-tabbar-item__label {
+      font-weight: 500;
+    }
   }
 }
 </style>

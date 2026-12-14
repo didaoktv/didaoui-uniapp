@@ -26,15 +26,44 @@
       class="dd-popup__panel"
       :class="[
         `dd-popup__panel--${position}`,
-        { 'dd-popup__panel--show': showClass, 'dd-popup__panel--round': round }
+        {
+          'dd-popup__panel--show': showClass,
+          'dd-popup__panel--round': round,
+          'dd-popup__panel--sheet': isActionSheet
+        }
       ]"
       :style="panelStyle"
     >
       <view v-if="closeable" class="dd-popup__close" :class="`dd-popup__close--${closeIconPosition}`" :style="{ zIndex: zIndexConfig.base + 1 }" @click="onCloseIcon">
         <dd-icon name="cross" />
       </view>
-      <view v-if="title || $slots.title" class="dd-popup__title"><slot name="title">{{ title }}</slot></view>
-      <slot></slot>
+      <!-- 动作面板预设：传非空 items 即渲染 bottom 网格（handle + 居中标题 + 网格 + 取消），忽略默认插槽 -->
+      <template v-if="isActionSheet">
+        <view class="dd-popup__handle"></view>
+        <view v-if="title" class="dd-popup__sheet-title"><text class="dd-popup__sheet-title-text">{{ title }}</text></view>
+        <view class="dd-popup__grid">
+          <view
+            v-for="(item, i) in items"
+            :key="i"
+            class="dd-popup__item"
+            :style="{ width: 100 / columns + '%' }"
+            @click="onSelectItem(item, i)"
+          >
+            <view class="dd-popup__item-icon" :style="iconStyle(item)">
+              <dd-icon v-if="item.icon" :name="item.icon" class="dd-popup__item-icon-text" :color="iconFg(item)" />
+              <text v-else class="dd-popup__item-icon-text" :style="{ color: iconFg(item) }">{{ item.name.charAt(0) }}</text>
+            </view>
+            <text class="dd-popup__item-name" :style="item.color ? { color: item.color } : undefined">{{ item.name }}</text>
+          </view>
+        </view>
+        <view v-if="showCancel" class="dd-popup__cancel" @click="close">
+          <text class="dd-popup__cancel-text">{{ cancelText }}</text>
+        </view>
+      </template>
+      <template v-else>
+        <view v-if="title || $slots.title" class="dd-popup__title"><slot name="title">{{ title }}</slot></view>
+        <slot></slot>
+      </template>
       <view v-if="position === 'bottom' && safeAreaInsetBottom" class="dd-popup__safe-bottom"></view>
     </view>
   </view>
@@ -48,9 +77,25 @@ import DdPortal from '../dd-portal/dd-portal.vue'
 // z-index 统一取 libs/config/zIndex.js（遮罩 overlay 档、面板 popup 档，不对外暴露）
 import zIndexConfig from '../../libs/config/zIndex.js'
 
+interface ActionItem {
+  name: string
+  icon?: string
+  color?: string
+  /** 圆底上图标/首字的颜色；默认白。color 为浅色（金/黄等）时必须传深色，否则白字看不清 */
+  iconColor?: string
+}
+
 interface Props {
   modelValue?: boolean
   title?: string
+  /** 动作面板预设：传入非空 items 即渲染 bottom 网格（handle + 标题 + 网格 + 取消），忽略默认插槽 */
+  items?: ActionItem[]
+  /** 动作面板每行列数 */
+  columns?: number
+  /** 动作面板是否显示取消按钮 */
+  showCancel?: boolean
+  /** 动作面板取消按钮文案 */
+  cancelText?: string
   position?: 'top' | 'bottom' | 'left' | 'right' | 'center'
   round?: boolean
   overlay?: boolean
@@ -74,6 +119,10 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   modelValue: false,
   title: '',
+  items: () => [],
+  columns: 4,
+  showCancel: true,
+  cancelText: '取消',
   position: 'bottom',
   round: false,
   overlay: true,
@@ -98,10 +147,14 @@ const emit = defineEmits<{
   (e: 'closed'): void
   (e: 'click-overlay'): void
   (e: 'click-close-icon'): void
+  (e: 'select', item: ActionItem, index: number): void
 }>()
 
 const overlayZIndex = zIndexConfig.overlay
 const panelZIndex = zIndexConfig.popup
+
+// 动作面板预设开关：传非空 items 即启用 bottom 网格布局（不改默认 popup 行为）
+const isActionSheet = computed(() => props.items.length > 0)
 
 // 是否启用 cover-view 兜底（仅小程序端）
 const useCover = computed(() => {
@@ -181,6 +234,27 @@ function onCloseIcon() {
   close()
 }
 
+/**
+ * 图标圆底配色：默认沿用品牌金渐变 + gold glow；item.color 指定时改用该色实心底
+ * ponytail: ceiling — color 项放弃 gold glow（glow 变量按语义名静态拼装，无法从任意色值推导），
+ * 视觉上仍是实心圆 + 图标/首字，足够辨识
+ */
+function iconStyle(item: ActionItem): Record<string, string> | undefined {
+  return item.color ? { background: item.color } : undefined
+}
+
+/** 圆底上的图标/首字颜色：仅在自定义底色时接管（默认白），否则返回 undefined 保持原有继承行为 */
+function iconFg(item: ActionItem): string | undefined {
+  if (!item.color && !item.iconColor) return undefined
+  return item.iconColor ?? '#ffffff'
+}
+
+/** 选择动作项：先抛 select 再关闭（与 dd-action-sheet 行为一致） */
+function onSelectItem(item: ActionItem, index: number) {
+  emit('select', item, index)
+  close()
+}
+
 onUnmounted(() => {
   if (timer) clearTimeout(timer)
 })
@@ -194,9 +268,7 @@ onUnmounted(() => {
   &__overlay {
     position: fixed;
     inset: 0;
-    background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    @include dd-mask-glass;
     opacity: 0;
     transition: opacity var(--dd-popup-duration, 0.3s) ease;
 
@@ -259,6 +331,13 @@ onUnmounted(() => {
         opacity: 1;
       }
     }
+
+    // 动作面板预设：毛玻璃底 + 顶部圆角 + 内边距（后置声明，覆盖默认实心 popup 面板）
+    &--sheet {
+      @include dd-glass;
+      border-radius: $dd-radius-2xl $dd-radius-2xl 0 0;
+      padding: $dd-space-3 $dd-space-4 $dd-space-4;
+    }
   }
 
   &__title {
@@ -283,6 +362,79 @@ onUnmounted(() => {
     &--top-right { top: $dd-space-2; right: $dd-space-2; }
     &--bottom-left { bottom: $dd-space-2; left: $dd-space-2; }
     &--bottom-right { bottom: $dd-space-2; right: $dd-space-2; }
+  }
+
+  // —— 动作面板预设（原 dd-action-sheet）——
+  &__handle {
+    width: 72rpx;
+    height: $dd-space-1;
+    border-radius: $dd-radius-full;
+    background: var(--dd-text-glow, #{$dd-text-glow});
+    margin: $dd-space-1 auto $dd-space-2;
+    opacity: 0.6;
+  }
+
+  &__sheet-title {
+    text-align: center;
+    margin-bottom: $dd-space-3;
+  }
+
+  &__sheet-title-text {
+    font-size: $dd-font-size-h4;
+    font-weight: $dd-font-weight-h4;
+    color: var(--dd-text-primary, #{$dd-text-primary});
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: $dd-space-2 0;
+    box-sizing: border-box;
+  }
+
+  &__item-icon {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: var(--dd-gradient-primary, #{$dd-gradient-primary});
+    @include dd-flex-center;
+    @include dd-glow(gold);
+  }
+
+  &__item-icon-text {
+    font-size: 44rpx;
+    font-weight: 600;
+    color: $dd-color-white;
+    line-height: 1;
+  }
+
+  &__item-name {
+    margin-top: $dd-space-1;
+    font-size: $dd-font-size-caption;
+    color: var(--dd-text-secondary, #{$dd-text-secondary});
+    max-width: 128rpx;
+    @include dd-ellipsis(1);
+  }
+
+  &__cancel {
+    margin-top: $dd-space-3;
+    height: 96rpx;
+    border-radius: $dd-radius-xl;
+    background: var(--dd-surface-container-high, #{$dd-surface-container-high});
+    @include dd-flex-center;
+    @include dd-hairline-top(var(--dd-border-strong, #{$dd-border-strong}));
+  }
+
+  &__cancel-text {
+    font-size: $dd-font-size-body;
+    color: var(--dd-text-primary, #{$dd-text-primary});
+    font-weight: $dd-font-weight-body;
   }
 
   &__safe-bottom {

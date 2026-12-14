@@ -1,7 +1,10 @@
 <template>
-  <view class="dd-empty-state">
+  <view class="dd-empty-state" :class="customClass" :style="customStyle">
     <slot name="image">
-      <view class="dd-empty-state__icon">
+      <view v-if="status" class="dd-empty-state__status" :class="`dd-empty-state__status--${status}`">
+        <dd-icon :name="statusIcon" class="dd-empty-state__status-glyph" />
+      </view>
+      <view v-else class="dd-empty-state__icon">
         <dd-icon :name="icon" class="dd-empty-state__emoji" />
       </view>
     </slot>
@@ -14,7 +17,7 @@
       <text class="dd-empty-state__desc">{{ description }}</text>
     </slot>
 
-    <slot v-if="showButton" name="button">
+    <slot v-if="showButton && buttonTextComputed" name="button">
       <view class="dd-empty-state__btn" @click="onAction">
         <text class="dd-empty-state__btn-text">{{ buttonTextComputed }}</text>
       </view>
@@ -29,23 +32,31 @@ import { computed } from 'vue'
 import DdIcon from '../dd-icon/dd-icon.vue'
 
 type EmptyType = 'no-data' | 'no-result' | 'error' | 'network'
+type EmptyStatus = '' | 'success' | 'error' | 'warning' | 'info'
 
 interface Props {
   type?: EmptyType
+  /** 结果态（吸收自 dd-result）：设置后渲染语义色图标圆，替代 emoji */
+  status?: EmptyStatus
   icon?: string
   title?: string
   description?: string
   buttonText?: string
   showButton?: boolean
+  customClass?: string
+  customStyle?: Record<string, string> | string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   type: 'no-data',
+  status: '',
   icon: 'music',
   title: '',
   description: '',
   buttonText: '',
   showButton: true,
+  customClass: '',
+  customStyle: '',
 })
 
 const emit = defineEmits<{
@@ -66,8 +77,22 @@ const buttonTextMap: Record<EmptyType, string> = {
   network: '检查网络',
 }
 
-const titleText = computed(() => props.title || titleMap[props.type])
-const buttonTextComputed = computed(() => props.buttonText || buttonTextMap[props.type])
+const statusIconMap: Record<Exclude<EmptyStatus, ''>, string> = {
+  success: 'checked',
+  error: 'close',
+  warning: 'question-o',
+  info: 'info',
+}
+
+const statusIcon = computed(() =>
+  props.status ? statusIconMap[props.status] : ''
+)
+const titleText = computed(
+  () => props.title || (props.status ? '' : titleMap[props.type])
+)
+const buttonTextComputed = computed(
+  () => props.buttonText || (props.status ? '' : buttonTextMap[props.type])
+)
 
 function onAction() {
   emit('action')
@@ -94,6 +119,43 @@ function onAction() {
 
   &__emoji {
     animation: dd-empty-float 3s ease-in-out infinite;
+  }
+
+  /* 结果态语义图标圆（吸收自 dd-result） */
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 50%;
+    margin-bottom: $dd-space-4;
+    line-height: 1;
+
+    &--success {
+      color: var(--dd-success, #{$dd-success});
+      background: rgba($dd-success, 0.15);
+    }
+
+    &--error {
+      color: var(--dd-error, #{$dd-error});
+      background: rgba($dd-error, 0.15);
+    }
+
+    &--warning {
+      color: var(--dd-warning, #{$dd-warning});
+      background: rgba($dd-warning, 0.15);
+    }
+
+    &--info {
+      color: var(--dd-info, #{$dd-info});
+      background: rgba($dd-info, 0.15);
+    }
+  }
+
+  &__status-glyph {
+    font-size: 72rpx;
+    line-height: 1;
   }
 
   &__title {

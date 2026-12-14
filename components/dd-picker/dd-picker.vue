@@ -154,7 +154,7 @@ function onConfirm() {
   &__mask {
     position: fixed;
     inset: 0;
-    background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
+    @include dd-mask-strong;
     opacity: 0;
     pointer-events: none;
     @include dd-transition(opacity 0.3s);
@@ -226,7 +226,7 @@ function onConfirm() {
     position: absolute;
     inset: 0;
     @include dd-flex-center;
-    background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
+    @include dd-mask-strong;
   }
   &__layer-text {
     font-size: 24rpx;

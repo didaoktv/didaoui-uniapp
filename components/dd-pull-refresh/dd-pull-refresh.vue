@@ -203,8 +203,7 @@ watch(
     height: $dd-size-icon-sm;
     border: 4rpx solid var(--dd-border-default, #{$dd-border-default});
     border-top-color: var(--dd-primary, #{$dd-primary});
-    border-radius: 50%;
-    animation: dd-pr-spin 0.8s linear infinite;
+    @include dd-spinner;
   }
 
   &__text {
@@ -218,7 +217,5 @@ watch(
   }
 }
 
-@keyframes dd-pr-spin {
-  to { transform: rotate(360deg); }
-}
+@include dd-spinner-keyframes;
 </style>

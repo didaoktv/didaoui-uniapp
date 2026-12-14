@@ -26,8 +26,9 @@
       <view v-if="title || $slots.title" class="dd-cell__title" :style="titleStyle">
         <slot name="title">{{ title }}</slot>
       </view>
-      <text v-if="label || $slots.label" class="dd-cell__label">
-        <slot name="label">{{ label }}</slot>
+      <!-- 次级描述行：label 与 subtitle 为同一行的等价别名（label 插槽 > subtitle 插槽 > 文本） -->
+      <text v-if="label || subtitle || $slots.label || $slots.subtitle" class="dd-cell__label">
+        <slot name="label"><slot name="subtitle">{{ label || subtitle }}</slot></slot>
       </text>
     </view>
     <view class="dd-cell__right">
@@ -36,7 +37,7 @@
       </slot>
       <slot name="right-icon"></slot>
       <view
-        v-if="isLink"
+        v-if="isLink || arrow"
         class="dd-cell__arrow"
         :class="`dd-cell__arrow--${arrowDirection}`"
       ><dd-icon name="arrow" /></view>
@@ -51,11 +52,15 @@ import DdIcon from '../dd-icon/dd-icon.vue'
 interface Props {
   title?: string
   label?: string
+  /** 次级描述行，与 label 等价（兼容原列表单元格的 subtitle 命名） */
+  subtitle?: string
   value?: string
   icon?: string
   /** 尺寸档：xs 紧凑展示 / sm 紧凑 / md 默认 / lg 宽松，同时改变行高与字号 */
   size?: 'xs' | 'sm' | 'md' | 'lg'
   isLink?: boolean
+  /** 单独显示右侧箭头（不开启 isLink 跳转语义时也可显示，兼容原列表单元格） */
+  arrow?: boolean
   arrowDirection?: 'left' | 'right' | 'up' | 'down'
   required?: boolean | 'auto'
   center?: boolean
@@ -75,10 +80,12 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
+  subtitle: '',
   value: '',
   icon: '',
   size: 'md',
   isLink: false,
+  arrow: false,
   arrowDirection: 'right',
   required: false,
   center: false,
@@ -95,7 +102,9 @@ const emit = defineEmits<{ (e: 'click', val: Event): void }>()
 
 // cell 自身 required='auto' 等价 false（dd-field 复用时 auto 由其 rules 决定）
 const requiredState = computed(() => props.required === true)
-const clickableState = computed(() => props.clickable || props.isLink || !!props.url)
+const clickableState = computed(
+  () => props.clickable || props.isLink || props.arrow || !!props.url,
+)
 
 function navigate() {
   const opts = { url: props.url }

@@ -151,8 +151,7 @@ watch(
   height: $dd-size-icon-lg;
   border: $dd-space-1 solid var(--dd-border-default, #{$dd-border-default});
   border-top-color: var(--dd-primary, #{$dd-primary});
-  border-radius: 50%;
-  animation: dd-image-spin 0.8s linear infinite;
+  @include dd-spinner;
 }
 
 .dd-image__error-icon {
@@ -161,9 +160,5 @@ watch(
   line-height: 1;
 }
 
-@keyframes dd-image-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@include dd-spinner-keyframes;
 </style>

@@ -44,6 +44,8 @@ interface Props {
   floating?: boolean
   /** 选中项背景胶囊色（下发给 item 作为整项底色，如浅灰托底）；空则不显示 */
   activeBg?: string
+  /** 顶部渐变指示条（激活项上方小条 + 图标辉光，源自 dd-navigation） */
+  indicator?: boolean
   /** 根节点自定义类名 */
   customClass?: string
   /** 根节点自定义样式 */
@@ -61,6 +63,7 @@ const props = withDefaults(defineProps<Props>(), {
   round: false,
   floating: false,
   activeBg: '',
+  indicator: false,
   customClass: '',
   customStyle: '',
 })
@@ -91,6 +94,7 @@ provide('ddTabbar', {
   activeColor: computed(() => props.activeColor),
   inactiveColor: computed(() => props.inactiveColor),
   activeBg: computed(() => props.activeBg),
+  indicator: computed(() => props.indicator),
   register,
   onItemClick,
 })

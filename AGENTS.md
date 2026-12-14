@@ -16,7 +16,7 @@
 - **新增组件首度可用（发版）时**：在 h5-demo 首页 `../DidaoUI-uniapp-docs/h5-demo/src/pages/index/demo.vue` 该组件条目登记引入版本 `ver: 'vX.Y.Z'`（= 本次发版 tag 数字，如 `v1.4.3`），用于首页展示引入版本徽标。
 - Props 用 `defineProps<Props>()` + `withDefaults`，事件用带类型的 `defineEmits`。
 - 通用兜底 prop `customStyle` / `customClass`（主流组件库通用思路）：
-  - **必须提供**（容器/布局/浮层/固定条，位置与边距由消费方决定，共 24 个）：`dd-card`、`dd-cell`、`dd-cell-group`、`dd-list-cell`、`dd-feature-grid`、`dd-waterfall`、`dd-sticky`、`dd-form`、`dd-collapse`、`dd-sidebar`、`dd-popup`、`dd-drawer`、`dd-dialog`、`dd-modal`、`dd-action-sheet`、`dd-popover`、`dd-overlay`、`dd-submit-bar`、`dd-cart-bar`、`dd-tabbar`、`dd-navigation`、`dd-search-bar`、`dd-goods-card`、`dd-room-card`。
+  - **必须提供**（容器/布局/浮层/固定条，位置与边距由消费方决定，共 18 个）：`dd-card`、`dd-cell`、`dd-cell-group`、`dd-feature-grid`、`dd-waterfall`、`dd-sticky`、`dd-form`、`dd-collapse`、`dd-sidebar`、`dd-popup`、`dd-dialog`、`dd-popover`、`dd-overlay`、`dd-submit-bar`、`dd-cart-bar`、`dd-tabbar`、`dd-goods-card`、`dd-room-card`。
   - 其余组件（含插槽型微组件 tag / badge / divider / price / text / icon 等）按需提供，不作硬性要求。
 - 模板类名走 BEM：`dd-tag` / `dd-tag__label` / `dd-tag--primary`，修饰符状态类挂根节点。
 - 跨组件共享的工具/混入放 `libs/`（`mixin/` / `function/` / `config/`）；不为单组件造 `libs/` 工具。
@@ -100,6 +100,6 @@ npx tsc scripts/theme-selfcheck.ts --module commonjs --target es2020 --lib "es20
 
 ## 指针
 
-- Agent 快速索引：[`llms.txt`](./llms.txt)（llmstxt.org 约定；116 个组件清单、关键 API、易混组件选型速查）。新增/删除组件时同步该文件对应条目。
+- Agent 快速索引：[`llms.txt`](./llms.txt)（llmstxt.org 约定；106 个组件清单、关键 API、易混组件选型速查）。新增/删除组件时同步该文件对应条目。
 - 文档站与可视化调试：`../DidaoUI-uniapp-docs`（`npm run dev:h5` 起 h5-demo，vite alias 指向本库源码）；新组件/新 demo 在该仓库补页面。
 - 设计 token 数据源：`.design_library/didao-ktv/css.json`；组件承接性/补齐决策见 [`../ktv-system/docs/调研报告/DidaoUI组件承接性评估-20260822.md`](../ktv-system/docs/调研报告/DidaoUI组件承接性评估-20260822.md)

@@ -1,6 +1,6 @@
 /**
  * host.ts —— 宿主环境数值统一收口（状态栏 / 安全区 / 胶囊 / 导航整高）。
- * 导航族组件（dd-navbar / dd-status-bar / dd-navbar-capsule / dd-placeholder / dd-safe-area）
+ * 导航族组件（dd-navbar / dd-navbar-capsule / dd-placeholder / dd-safe-area）
  * 一律消费这里的结果，避免各自反复 uni.getWindowInfo() 重算。
  * 跨端只走 uni.* 与条件编译（getMenuButtonBoundingClientRect 内部已做 #ifdef MP-WEIXIN）。
  */

@@ -195,8 +195,7 @@ const onOpenTypeError = (e: any) => emit("error", e);
     height: 28rpx; // size-exempt: loading 圈内部件，非控件高度
     border: 3rpx solid currentColor;
     border-top-color: transparent;
-    border-radius: 50%;
-    animation: dd-btn-spin 0.6s linear infinite;
+    @include dd-spinner(0.6s);
   }
 
   .dd-btn--icon-only {
@@ -215,11 +214,7 @@ const onOpenTypeError = (e: any) => emit("error", e);
   }
 }
 
-@keyframes dd-btn-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@include dd-spinner-keyframes;
 
 .dd-btn--xxs {
   height: $dd-size-control-xxs;

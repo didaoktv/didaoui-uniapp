@@ -5,8 +5,11 @@
       'dd-input--focus': isFocused,
       'dd-input--error': error,
       'dd-input--disabled': disabled,
+      'dd-input--round': round,
     }"
   >
+    <!-- 搜索预设：type=search 自动前置搜索图标（原 dd-search-bar 能力） -->
+    <dd-icon v-if="isSearch" name="search" class="dd-input__search-icon" :class="{ 'dd-input__search-icon--focus': isFocused }" />
     <slot name="prefix"></slot>
     <input
       class="dd-input__inner"
@@ -18,6 +21,7 @@
       :disabled="disabled"
       :maxlength="maxlength"
       :confirm-type="confirmType"
+      :focus="focusFlag"
       @input="onInput"
       @focus="onFocus"
       @blur="onBlur"
@@ -32,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import DdIcon from '../dd-icon/dd-icon.vue'
 
 interface Props {
@@ -44,6 +48,10 @@ interface Props {
   showPassword?: boolean
   error?: boolean
   maxlength?: number
+  /** 胶囊圆角（搜索框常用，吸收原 dd-search-bar 的圆角形态） */
+  round?: boolean
+  /** 进入即聚焦（原 dd-search-bar 能力） */
+  autofocus?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -55,6 +63,8 @@ const props = withDefaults(defineProps<Props>(), {
   showPassword: false,
   error: false,
   maxlength: -1,
+  round: false,
+  autofocus: false,
 })
 
 const emit = defineEmits<{
@@ -68,6 +78,12 @@ const emit = defineEmits<{
 
 const isFocused = ref(false)
 const visible = ref(false)
+const focusFlag = ref(false)
+const isSearch = computed(() => props.type === 'search')
+
+onMounted(() => {
+  if (props.autofocus) focusFlag.value = true
+})
 
 // ponytail: search 在小程序降级为 text；password 用 uni 原生 password 布尔属性跨端
 const inputType = computed<'text' | 'number' | 'digit'>(() => {
@@ -77,7 +93,8 @@ const inputType = computed<'text' | 'number' | 'digit'>(() => {
 })
 const isPassword = computed(() => props.type === 'password' && !visible.value)
 const confirmType = computed(() => (props.type === 'search' ? 'search' : 'done'))
-const showClear = computed(() => props.clearable && !!props.modelValue && !props.disabled)
+// 搜索预设自动显示清空按钮（原 dd-search-bar 行为）；普通输入仍需 clearable 显式开启
+const showClear = computed(() => (props.clearable || isSearch.value) && !!props.modelValue && !props.disabled)
 const showToggle = computed(() => props.type === 'password' && props.showPassword)
 
 function onInput(e: any) {
@@ -132,6 +149,17 @@ function toggleVisible() {
     border: none;
   }
 
+  &__search-icon {
+    font-size: $dd-font-size-body;
+    color: var(--dd-muted, #{$dd-muted});
+    line-height: 1;
+    @include dd-transition(color 0.2s);
+
+    &--focus {
+      color: var(--dd-primary-400, #{$dd-primary-400});
+    }
+  }
+
   &__suffix {
     display: flex;
     align-items: center;
@@ -168,6 +196,10 @@ function toggleVisible() {
   &--disabled {
     opacity: 0.5;
     @include dd-no-touch;
+  }
+
+  &--round {
+    border-radius: $dd-radius-full;
   }
 }
 </style>

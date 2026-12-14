@@ -150,7 +150,7 @@ function onTouchMove() {
 .dd-overlay {
   position: fixed;
   inset: 0;
-  background: var(--dd-color-overlay-strong, #{$dd-color-overlay-strong});
+  @include dd-mask-strong;
   display: flex;
   align-items: center;
   justify-content: center;
