@@ -18,7 +18,7 @@
 ```ts
 // main.ts —— 两端（uniapp-staff/customer）已统一此接法
 import ui from '@didaoktv/didaoui-uniapp'
-app.use(ui) // 116 个 dd-* 全局注册，模板直接写 <dd-xxx>
+app.use(ui) // 117 个 dd-* 全局注册，模板直接写 <dd-xxx>
 
 // App.vue <style> —— 运行时主题（不引入则组件用 SCSS 兜底值渲染）
 // @import '@didaoktv/didaoui-uniapp/scss/theme';
@@ -61,11 +61,11 @@ app.use(ui) // 116 个 dd-* 全局注册，模板直接写 <dd-xxx>
 ### 导航 (14)
 
 - [dd-navigation](components/dd-navigation/dd-navigation.vue): 底部导航栏（icon+label+指示条）。v-model:number、items({icon,label})、fixed/border
-- [dd-top-navbar](components/dd-top-navbar/dd-top-navbar.vue): 页面顶部导航栏。title/fixed/transparent/showBack/placeholder/fallbackPath；emit back
 - [dd-segmented-tab](components/dd-segmented-tab/dd-segmented-tab.vue): 分段选项卡
-- [dd-swipeable-tab](components/dd-swipeable-tab/dd-swipeable-tab.vue): 可滑动标签页。v-model:number、options、mode fixed/scrollable
+- [dd-swipeable-tab](components/dd-swipeable-tab/dd-swipeable-tab.vue): 可滑动标签页。v-model:number、options((string|{label,icon?,badge?,disabled?})[])、mode fixed/scrollable、lineWidth、animated(默认true)、swipeable(默认false)、sticky/stickyOffset、lazyRender；emit change/tab-click；配 dd-tab-pane 承载内容面板
+- [dd-tab-pane](components/dd-tab-pane/dd-tab-pane.vue): dd-swipeable-tab 的内容面板子组件（provide/inject 注册，v-show 切换 + 懒渲染）。lazy 可覆盖父级 lazyRender；default 插槽为面板内容；顺序须与 options 一致
 - [dd-drawer](components/dd-drawer/dd-drawer.vue): 抽屉
-- [dd-tabbar](components/dd-tabbar/dd-tabbar.vue) / [dd-tabbar-item](components/dd-tabbar-item/dd-tabbar-item.vue): 标签栏（比 dd-navigation 功能更全）
+- [dd-tabbar](components/dd-tabbar/dd-tabbar.vue) / [dd-tabbar-item](components/dd-tabbar-item/dd-tabbar-item.vue): 标签栏（比 dd-navigation 功能更全；round+floating 悬浮胶囊外壳，activeBg 选中项托底底色）
 - [dd-backtop](components/dd-backtop/dd-backtop.vue): 回到顶部
 - [dd-collapse](components/dd-collapse/dd-collapse.vue) / [dd-collapse-item](components/dd-collapse-item/dd-collapse-item.vue): 折叠面板
 - [dd-dropdown-menu](components/dd-dropdown-menu/dd-dropdown-menu.vue) / [dd-dropdown-item](components/dd-dropdown-item/dd-dropdown-item.vue): 下拉筛选菜单
@@ -163,7 +163,7 @@ app.use(ui) // 116 个 dd-* 全局注册，模板直接写 <dd-xxx>
 | 需求 | 用 | 不用 |
 |---|---|---|
 | 底部主导航 | dd-tabbar（完整）/ dd-navigation（轻量 icon+label） | — |
-| 页面顶部标题栏 / 自定义导航 | dd-top-navbar（轻量标题）/ dd-navbar（自定义导航，自动胶囊避让+等高占位） | — |
+| 页面顶部标题栏 / 自定义导航 | dd-navbar（自动胶囊避让+等高占位） | — |
 | 顶部占位 | dd-placeholder（type=navbar 自动整高）/ dd-status-bar（仅状态栏高度） | — |
 | 确认弹窗 | dd-dialog（双按钮）/ dd-alert（单按钮轻提示） | dd-modal（自定义内容才用） |
 | 自定义内容弹层 | dd-popup（五方向）/ dd-modal（dialog/bottom-sheet） | — |

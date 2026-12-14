@@ -51,7 +51,7 @@ import { DdButton, DdInput } from '@didaoktv/didaoui-uniapp'
 | 分类    | 数量 | 组件                                                                                                                                            |
 | ----- | -- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | 表单输入  | 27 | Button, CodeButton, CodeInput, Input, Form, Field, Switch, Checkbox, CheckboxGroup, Radio, RadioGroup, Stepper, SearchBar, Slider, DatePicker, Picker, Rate, Upload, Icon, Keyboard, NumberKeyboard, CarKeyboard, Cascader, Area, GoodsSku, PackageSku, TreeSelect |
-| 导航     | 14 | Navigation, TopNavbar, SegmentedTab, SwipeableTab, Drawer, Tabbar, TabbarItem, Backtop, Collapse, CollapseItem, DropdownMenu, DropdownItem, Sidebar, SidebarItem |
+| 导航     | 13 | Navigation, SegmentedTab, SwipeableTab, Drawer, Tabbar, TabbarItem, Backtop, Collapse, CollapseItem, DropdownMenu, DropdownItem, Sidebar, SidebarItem |
 | 布局/卡片 | 15 | Card, RoomCard, GoodsCard, FeatureGrid, Waterfall, Sticky, BillDetail, WorkorderCard, OrderList, WeekGrid, Calendar, Qrcode, SubmitBar, CartBar, PaySheet                                                             |
 | 数据展示  | 30 | Tag, StatCard, ChampionCard, Avatar, AvatarGroup, Badge, ListCell, Cell, CellGroup, Fold, CountDown, Divider, Image, Video, Watermark, Progress, Skeleton, EmptyState, Result, Step, Steps, Text, Link, Copy, Album, Coupon, Parse, Markdown, Price, NoticeBar |
 | 浮层反馈  | 11 | Modal, ActionSheet, Toast, Alert, Loading, Dialog, Overlay, Popup, Popover, PopoverItem, Portal                                                   |

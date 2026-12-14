@@ -1,7 +1,11 @@
 <template>
   <view
     class="dd-tabbar-item"
-    :style="{ color: isActive ? activeColor : inactiveColor }"
+    :class="{ 'dd-tabbar-item--pill': !!pillBg }"
+    :style="{
+      color: isActive ? activeColor : inactiveColor,
+      backgroundColor: isActive && pillBg ? pillBg : 'transparent',
+    }"
     @click="onClick"
   >
     <view class="dd-tabbar-item__icon-wrap">
@@ -53,6 +57,8 @@ const activeColor = computed(() => (ctx ? ctx.activeColor.value : '#F5A623'))
 const inactiveColor = computed(() =>
   ctx ? ctx.inactiveColor.value : '#9E9E9E'
 )
+// 父级配置了 activeBg 时，整项按胶囊块渲染，选中态铺底色
+const pillBg = computed(() => (ctx?.activeBg ? ctx.activeBg.value : ''))
 
 function onClick() {
   ctx?.onItemClick(identity.value)
@@ -70,7 +76,14 @@ function onClick() {
   flex-direction: column;
   gap: $dd-space-1;
   box-sizing: border-box;
-  @include dd-transition(color 0.3s);
+  @include dd-transition(color 0.3s, background-color 0.3s);
+
+  // 胶囊块：父级给了 activeBg 时启用，选中态铺底色形成托底胶囊
+  &--pill {
+    margin: $dd-space-1;
+    height: calc(100% - #{$dd-space-2});
+    border-radius: $dd-radius-full;
+  }
 
   &__icon-wrap {
     position: relative;

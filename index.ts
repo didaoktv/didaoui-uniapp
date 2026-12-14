@@ -30,12 +30,13 @@ import DdArea from './components/dd-area/dd-area.vue'
 import DdCodeInput from './components/dd-code-input/dd-code-input.vue'
 
 export type { AreaNode } from './components/dd-area/area'
+export type { SwipeableTabOption } from './components/dd-swipeable-tab/swipeable-tab'
 
 // === Navigation (14) ===
 import DdNavigation from './components/dd-navigation/dd-navigation.vue'
-import DdTopNavbar from './components/dd-top-navbar/dd-top-navbar.vue'
 import DdSegmentedTab from './components/dd-segmented-tab/dd-segmented-tab.vue'
 import DdSwipeableTab from './components/dd-swipeable-tab/dd-swipeable-tab.vue'
+import DdTabPane from './components/dd-tab-pane/dd-tab-pane.vue'
 import DdDrawer from './components/dd-drawer/dd-drawer.vue'
 import DdTabbar from './components/dd-tabbar/dd-tabbar.vue'
 import DdTabbarItem from './components/dd-tabbar-item/dd-tabbar-item.vue'
@@ -139,7 +140,8 @@ const components = {
   DdSearchBar, DdSlider, DdStepper, DdDatePicker, DdField,
   DdPicker, DdRate, DdUpload, DdIcon,
   DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect, DdArea, DdCodeInput,
-  DdNavigation, DdTopNavbar, DdSegmentedTab, DdSwipeableTab,
+  DdNavigation, DdSegmentedTab, DdSwipeableTab,
+  DdTabPane,
   DdDrawer, DdTabbar, DdTabbarItem, DdBacktop,
   DdCollapse, DdCollapseItem, DdDropdownMenu, DdDropdownItem,
   DdSidebar, DdSidebarItem,
@@ -175,7 +177,8 @@ export {
   DdSearchBar, DdSlider, DdStepper, DdDatePicker, DdField,
   DdPicker, DdRate, DdUpload, DdIcon,
   DdKeyboard, DdNumberKeyboard, DdCarKeyboard, DdCascader, DdGoodsSku, DdPackageSku, DdTreeSelect, DdArea, DdCodeInput,
-  DdNavigation, DdTopNavbar, DdSegmentedTab, DdSwipeableTab,
+  DdNavigation, DdSegmentedTab, DdSwipeableTab,
+  DdTabPane,
   DdDrawer, DdTabbar, DdTabbarItem, DdBacktop,
   DdCollapse, DdCollapseItem, DdDropdownMenu, DdDropdownItem,
   DdSidebar, DdSidebarItem,

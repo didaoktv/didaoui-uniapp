@@ -2,15 +2,20 @@
   <view
     v-if="placeholder && fixed"
     class="dd-tabbar__placeholder"
-    :class="{ 'dd-tabbar__placeholder--safe': safeAreaInsetBottom }"
+    :class="{
+      'dd-tabbar__placeholder--safe': safeAreaInsetBottom,
+      'dd-tabbar__placeholder--floating': floating,
+    }"
   ></view>
   <view
     class="dd-tabbar"
     :class="[
       {
         'dd-tabbar--fixed': fixed,
-        'dd-tabbar--border': border,
+        'dd-tabbar--border': border && !round,
         'dd-tabbar--safe': safeAreaInsetBottom,
+        'dd-tabbar--round': round,
+        'dd-tabbar--floating': floating,
       },
       customClass,
     ]"
@@ -33,6 +38,12 @@ interface Props {
   safeAreaInsetBottom?: boolean
   activeColor?: string
   inactiveColor?: string
+  /** 胶囊外壳：大圆角 + 溢出裁剪（配 floating 使用），自动去掉顶部细线 */
+  round?: boolean
+  /** 悬浮：不贴边（左右/底部留白）+ 投影，底部需自行避让安全区 */
+  floating?: boolean
+  /** 选中项背景胶囊色（下发给 item 作为整项底色，如浅灰托底）；空则不显示 */
+  activeBg?: string
   /** 根节点自定义类名 */
   customClass?: string
   /** 根节点自定义样式 */
@@ -47,6 +58,9 @@ const props = withDefaults(defineProps<Props>(), {
   safeAreaInsetBottom: true,
   activeColor: '#F5A623',
   inactiveColor: '#9E9E9E',
+  round: false,
+  floating: false,
+  activeBg: '',
   customClass: '',
   customStyle: '',
 })
@@ -76,6 +90,7 @@ provide('ddTabbar', {
   active,
   activeColor: computed(() => props.activeColor),
   inactiveColor: computed(() => props.inactiveColor),
+  activeBg: computed(() => props.activeBg),
   register,
   onItemClick,
 })
@@ -109,6 +124,26 @@ provide('ddTabbar', {
     right: 0;
     bottom: 0;
   }
+
+  &--round {
+    border-radius: $dd-radius-full;
+    overflow: hidden;
+  }
+
+  // 悬浮胶囊：不贴边 + 投影，底部偏移含安全区（需配 round 才有圆角）
+  &--floating {
+    left: $dd-space-3;
+    right: $dd-space-3;
+    width: auto;
+    bottom: calc(#{$dd-space-3} + constant(safe-area-inset-bottom));
+    bottom: calc(#{$dd-space-3} + env(safe-area-inset-bottom));
+    box-shadow: var(--dd-shadow-2, #{$dd-shadow-2});
+  }
+}
+
+// 悬浮时安全区已计入 bottom 偏移，容器内不再补 padding
+.dd-tabbar--floating.dd-tabbar--safe {
+  padding-bottom: 0;
 }
 
 .dd-tabbar__placeholder {
@@ -118,6 +153,10 @@ provide('ddTabbar', {
 
   &--safe {
     @include dd-safe-area-bottom;
+  }
+
+  &--floating {
+    margin-bottom: $dd-space-3;
   }
 }
 </style>
