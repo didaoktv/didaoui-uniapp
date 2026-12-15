@@ -72,7 +72,7 @@
 						:hover-stay-time="100"
 						@tap="onBackspaceTap"
 					>
-						<dd-icon size="22" name="backspace"></dd-icon>
+						<dd-icon size="22" name="delete"></dd-icon>
 					</view>
 				</view>
 			</view>

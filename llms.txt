@@ -79,17 +79,17 @@ app.use(ui) // 106 个 dd-* 全局注册，模板直接写 <dd-xxx>
 - [dd-workorder-card](components/dd-workorder-card/dd-workorder-card.vue): 工单卡。title、type service/repair/feedback/decoration/todo、status、checklist、progress、time；emit check({item, done})/click
 - [dd-order-list](components/dd-order-list/dd-order-list.vue): 订单列表（外卖平台式订单卡，收银合并收款场景）。选择器在卡片最左侧垂直居中；内容三行（订单号+收款状态 / 商品卡横向滚动+右侧渐变蒙版总价件数 / 账单信息与时间左右分列）。orders: DdOrderItem[](id/title/statusText/timeText/remark/lines{name,qty/thumb/price(分)}/total(分))、v-model:selected 已选 id 集合（点卡片切换，选中态主色描边）、checkable；emit update:selected/item-click；金额经 dd-price 渲染；类型 DdOrderItem/DdOrderLine 从 index.ts 导出；空列表走 empty 插槽
 - [dd-calendar](components/dd-calendar/dd-calendar.vue): 月历+时段选择（日期多选区间/禁选/时段格）
-- [dd-week-grid](components/dd-week-grid/dd-week-grid.vue): 周视图排班网格（7 列周一~周日）；days 契约（服务端补齐 7 天，REST 日 shifts 为空、前端零派生）；组件库首个周视图，dd-calendar 是月历语义不复用；day-tap 事件回传所点日期格
+- [dd-week-grid](components/dd-week-grid/dd-week-grid.vue): 周视图排班网格（一天一行 + 行内 24h 时间轴）；days 契约（服务端补齐 7 天，REST 日 shifts 为空、前端零派生）+ templates / defaultShift / today；班次名/色只按 shiftTemplateId 反查模板；组件库首个周视图，dd-calendar 是月历语义不复用；day-tap 事件回传所点日 day + timeRanges 时间段数组（startTime/endTime/endDayOffset）
 - [dd-qrcode](components/dd-qrcode/dd-qrcode.vue): canvas 二维码（内容/尺寸/前景背景色/logo；前景背景色是库内仅有的硬编码色值例外）
 - [dd-submit-bar](components/dd-submit-bar/dd-submit-bar.vue): 提交订单栏（底部固定：合计价格+提交按钮+tip 提示）。price(分)/label/currency/decimalLength/suffixLabel、buttonText/buttonType/buttonColor/loading/disabled、tip/tipIcon、textAlign、placeholder/safeAreaInsetBottom；emit submit；slots top/tip/default/button（价格区由 dd-price 渲染）
 - [dd-cart-bar](components/dd-cart-bar/dd-cart-bar.vue): 购物车栏（外卖式：入口圆钮+数量角标 → 弹出已选商品弹层）。items: DdCartItem[](id/name/image/price(分)/count/specs) 受控、v-model 弹层显隐、label/suffixLabel/tips/title/clearText/clearConfirm、buttonText/buttonType/buttonColor/loading/disabled（空车自动禁）、maxListHeight/placeholder/safeAreaInsetBottom；emit update:modelValue/change(items，减到0剔除)/submit/clear/item-click/open/close；类型 DdCartItem 从 index.ts 导出；弹层复用 dd-popup，商品行复用 dd-goods-card 小号横卡（stepper 走 price-right 插槽），清空走库内 dd-dialog 二次确认（H5 恒在弹层之上）
-- [dd-pay-sheet](components/dd-pay-sheet/dd-pay-sheet.vue): 收银台支付面板（底部弹层：金额+渠道单选+确认）。v-model 显隐、amount(分)/channels: PayChannel[]({value,label,icon?})/title/loading/confirmText、customStyle/customClass；内部默认选中首个渠道并在打开时校正；emit update:modelValue/confirm(所选渠道 value)/cancel(点遮罩)；slots header/footer；类型 PayChannel 从 index.ts 导出；弹层复用 dd-popup、金额 dd-price、按钮 dd-button
+- [dd-pay-sheet](components/dd-pay-sheet/dd-pay-sheet.vue): 收银台支付面板（底部弹层：金额+渠道单选+确认）。v-model 显隐、amount(分)/channels: PayChannel[]({value,label,icon?})/title/loading/confirmText、customStyle/customClass；内部默认选中首个渠道并在打开时校正；emit update:modelValue/confirm(所选渠道 value)/cancel(点遮罩或右上角关闭按钮)；slots header/footer；类型 PayChannel 从 index.ts 导出；弹层复用 dd-popup、金额 dd-price、按钮 dd-button
 
 ### 数据展示 (28)
 
 - [dd-tag](components/dd-tag/dd-tag.vue): 标签。type filled/outlined/dot、variant primary/accent/success/warning/error/info/default、size/round/closable/bgColor/color
 - [dd-stat-card](components/dd-stat-card/dd-stat-card.vue): 统计卡。variant 8 语义色（primary/success/warning/error/accent/neutral/info/vip）、trend up/down/none、title/value/prefix/trendValue；emit click
-- [dd-champion-card](components/dd-champion-card/dd-champion-card.vue): 冠军榜卡（金银铜固定配色）。variant podium/horizontal/list、rank/name/score/avatar；emit click({rank})
+- [dd-champion-card](components/dd-champion-card/dd-champion-card.vue): 冠军榜卡（前三金/银/铜配色）。variant podium/horizontal/list、rank/name/score/avatar；emit click({rank})
 - [dd-avatar](components/dd-avatar/dd-avatar.vue) / [dd-avatar-group](components/dd-avatar-group/dd-avatar-group.vue): 头像/头像组
 - [dd-badge](components/dd-badge/dd-badge.vue): 徽标
 - [dd-cell](components/dd-cell/dd-cell.vue) / [dd-cell-group](components/dd-cell-group/dd-cell-group.vue): 单元格 / 分组容器（子项统一用 dd-cell，自动去末行发丝线；text/label 或 subtitle 副标题行、value、isLink 或 arrow 箭头、border 发丝线）
@@ -117,7 +117,7 @@ app.use(ui) // 106 个 dd-* 全局注册，模板直接写 <dd-xxx>
 
 - [dd-dialog](components/dd-dialog/dd-dialog.vue): 对话框（居中卡片 / 底部面板 / 语义告警三合一，吸收原 dd-modal、dd-alert）。title/message/theme round-button/placement center|bottom/iconType info|success|warning|error|confirm/showClose/showConfirmButton/showCancelButton/confirmColor/cancelColor/asyncClose
 - [dd-toast](components/dd-toast/dd-toast.vue): 函数式 Toast——页面挂一次 `<dd-toast />`，然后 `import { showToast, showSuccess, showError, showLoading, hideToast } from '@didaoktv/didaoui-uniapp'`
-- [dd-loading](components/dd-loading/dd-loading.vue): 加载指示
+- [dd-loading](components/dd-loading/dd-loading.vue): 加载指示。type circular(默认，圆环)/spinner(放射线)/dots/pulse(差异化)；size sm/md/lg；fullscreen/text/color
 - [dd-overlay](components/dd-overlay/dd-overlay.vue): 遮罩层（其余浮层组件的基座）；nativeSafe+nativeComponents 走 cover-view 原生组件层级兜底（仅小程序端，默认关）
 - [dd-portal](components/dd-portal/dd-portal.vue): 传送门基座（把子节点 teleport 到根，浮层组件内部依赖；H5/MP 走弹层容器隔离层级）
 - [dd-popup](components/dd-popup/dd-popup.vue): 弹出层。v-model:boolean、position top/bottom/left/right/center、round/closeable/closeIconPosition/safeAreaInsetBottom/width/height/zIndex；动作面板预设：传 items 即渲染 bottom 网格（items/columns/showCancel/cancelText，emit select）吸收原 dd-action-sheet；nativeSafe/nativeComponents 原生组件层级兜底（仅小程序端遮罩，默认关）

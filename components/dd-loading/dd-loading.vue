@@ -5,8 +5,13 @@
     <view class="dd-loading__mask"></view>
     <view class="dd-loading__box" :style="{ zIndex: zIndexConfig.base }">
       <view class="dd-loading__core" :class="[`dd-loading__core--${type}`, `dd-loading__core--${size}`]" :style="coreStyle">
-        <template v-if="type === 'spinner'">
-          <view class="dd-loading__spinner"></view>
+        <template v-if="type === 'circular'">
+          <view class="dd-loading__circular"></view>
+        </template>
+        <template v-else-if="type === 'spinner'">
+          <view class="dd-loading__spinner-line" v-for="i in 12" :key="i" :style="{ transform: `rotate(${(i - 1) * 30}deg)`, animationDelay: `${-(i - 1) * 0.08}s` }">
+            <view class="dd-loading__spinner-spoke"></view>
+          </view>
         </template>
         <template v-else-if="type === 'dots'">
           <view class="dd-loading__dot" v-for="i in 3" :key="i" :style="{ animationDelay: `${(3 - i) * 0.16}s` }"></view>
@@ -22,8 +27,13 @@
   </dd-portal>
   <view v-else class="dd-loading" :class="[`dd-loading--inline`, `dd-loading--${type}`, `dd-loading--${size}`]">
     <view class="dd-loading__core" :class="[`dd-loading__core--${type}`, `dd-loading__core--${size}`]" :style="coreStyle">
-      <template v-if="type === 'spinner'">
-        <view class="dd-loading__spinner"></view>
+      <template v-if="type === 'circular'">
+        <view class="dd-loading__circular"></view>
+      </template>
+      <template v-else-if="type === 'spinner'">
+        <view class="dd-loading__spinner-line" v-for="i in 12" :key="i" :style="{ transform: `rotate(${(i - 1) * 30}deg)`, animationDelay: `${-(i - 1) * 0.08}s` }">
+          <view class="dd-loading__spinner-spoke"></view>
+        </view>
       </template>
       <template v-else-if="type === 'dots'">
         <view class="dd-loading__dot" v-for="i in 3" :key="i" :style="{ animationDelay: `${(3 - i) * 0.16}s` }"></view>
@@ -44,7 +54,7 @@ import DdPortal from '../dd-portal/dd-portal.vue'
 import zIndexConfig from '../../libs/config/zIndex.js'
 
 interface Props {
-  type?: 'spinner' | 'dots' | 'pulse'
+  type?: 'circular' | 'spinner' | 'dots' | 'pulse'
   size?: 'sm' | 'md' | 'lg'
   fullscreen?: boolean
   text?: string
@@ -52,7 +62,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  type: 'spinner',
+  type: 'circular',
   size: 'md',
   fullscreen: false,
   text: '',
@@ -103,7 +113,9 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
     justify-content: center;
     position: relative;
 
-    &--spinner {
+    &--circular,
+    &--spinner,
+    &--pulse {
       &.dd-loading__core--sm { width: 40rpx; height: 40rpx; }
       &.dd-loading__core--md { width: 64rpx; height: 64rpx; }
       &.dd-loading__core--lg { width: 96rpx; height: 96rpx; }
@@ -114,29 +126,46 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
       &.dd-loading__core--lg .dd-loading__dot { width: 28rpx; height: 28rpx; }
     }
     &--pulse {
-      &.dd-loading__core--sm { width: 40rpx; height: 40rpx; }
-      &.dd-loading__core--md { width: 64rpx; height: 64rpx; }
-      &.dd-loading__core--lg { width: 96rpx; height: 96rpx; }
       &.dd-loading__core--sm .dd-loading__pulse-core { width: 16rpx; height: 16rpx; }
       &.dd-loading__core--md .dd-loading__pulse-core { width: 24rpx; height: 24rpx; }
       &.dd-loading__core--lg .dd-loading__pulse-core { width: 36rpx; height: 36rpx; }
     }
   }
 
-  &__spinner {
+  &__circular {
     width: 100%;
     height: 100%;
+    box-sizing: border-box; // 不加 border-box，100% 宽高加 border 会被 flex 压成椭圆
+    flex-shrink: 0;
     @include dd-spinner;
-    border-color: rgba($dd-primary-500, 0.2);
-    border-style: solid;
-    border-width: 4rpx;
+    border: 4rpx solid rgba($dd-primary-500, 0.2);
     border-top-color: var(--dd-loading-color);
     border-right-color: var(--dd-loading-color);
     box-shadow: 0 0 12rpx rgba($dd-primary-500, 0.5);
   }
-  .dd-loading__core--sm .dd-loading__spinner { border-width: 4rpx; }
-  .dd-loading__core--md .dd-loading__spinner { border-width: 6rpx; }
-  .dd-loading__core--lg .dd-loading__spinner { border-width: 8rpx; }
+  .dd-loading__core--sm .dd-loading__circular { border-width: 4rpx; }
+  .dd-loading__core--md .dd-loading__circular { border-width: 6rpx; }
+  .dd-loading__core--lg .dd-loading__circular { border-width: 8rpx; }
+
+  &__spinner-line {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    opacity: 0.15;
+    animation: dd-loading-line 1s linear infinite;
+  }
+
+  // 短胶囊辐条：从半径一半处画到边缘，中间留大圆心空隙
+  &__spinner-spoke {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8%;
+    height: 22%;
+    margin-left: -4%;
+    border-radius: 999rpx;
+    background: var(--dd-loading-color);
+  }
 
   &__dot {
     width: 20rpx;
@@ -177,6 +206,10 @@ const coreStyle = computed(() => (props.color ? { '--dd-loading-color': props.co
 @keyframes dd-loading-bounce {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.6; }
   40% { transform: scale(1); opacity: 1; }
+}
+@keyframes dd-loading-line {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
 }
 @keyframes dd-loading-pulse {
   0% { transform: scale(0.3); opacity: 1; }

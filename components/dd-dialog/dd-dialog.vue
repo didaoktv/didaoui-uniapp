@@ -27,7 +27,7 @@
           <slot name="header">
             <text v-if="title" class="dd-dialog__title">{{ title }}</text>
           </slot>
-          <view v-if="showClose" class="dd-dialog__close" @click="onClose">
+          <view v-if="showClose" class="dd-dialog__close" hover-class="dd-dialog__close--press" @click="onClose">
             <dd-icon name="cross" />
           </view>
         </view>
@@ -41,18 +41,18 @@
         </view>
         <view v-else-if="showConfirmButton || showCancelButton" class="dd-dialog__footer" :class="footerClass">
           <template v-if="usePill">
-            <view v-if="showCancelButton" class="dd-dialog__pill dd-dialog__pill--cancel" :style="cancelStyle" @click="onCancel">
+            <view v-if="showCancelButton" class="dd-dialog__pill dd-dialog__pill--cancel" hover-class="dd-dialog__pill--press" :style="cancelStyle" @click="onCancel">
               <text class="dd-dialog__pill-text">{{ cancelButtonText }}</text>
             </view>
-            <view v-if="showConfirmButton" class="dd-dialog__pill dd-dialog__pill--confirm" :style="confirmStyle" @click="onConfirm">
+            <view v-if="showConfirmButton" class="dd-dialog__pill dd-dialog__pill--confirm" hover-class="dd-dialog__pill--press" :style="confirmStyle" @click="onConfirm">
               <text class="dd-dialog__pill-text dd-dialog__pill-text--confirm">{{ confirmButtonText }}</text>
             </view>
           </template>
           <template v-else>
-            <view v-if="showCancelButton" class="dd-dialog__btn dd-dialog__btn--cancel" @click="onCancel">
+            <view v-if="showCancelButton" class="dd-dialog__btn dd-dialog__btn--cancel" hover-class="dd-dialog__btn--press" @click="onCancel">
               <text class="dd-dialog__btn-text" :style="cancelStyle">{{ cancelButtonText }}</text>
             </view>
-            <view v-if="showConfirmButton" class="dd-dialog__btn dd-dialog__btn--confirm" @click="onConfirm">
+            <view v-if="showConfirmButton" class="dd-dialog__btn dd-dialog__btn--confirm" hover-class="dd-dialog__btn--press" @click="onConfirm">
               <text class="dd-dialog__btn-text" :style="confirmStyle">{{ confirmButtonText }}</text>
             </view>
           </template>
@@ -71,7 +71,7 @@
           <slot name="header">
             <text v-if="title" class="dd-dialog__title">{{ title }}</text>
           </slot>
-          <view v-if="showClose" class="dd-dialog__close" @click="onClose">
+          <view v-if="showClose" class="dd-dialog__close" hover-class="dd-dialog__close--press" @click="onClose">
             <dd-icon name="cross" />
           </view>
         </view>
@@ -84,18 +84,18 @@
         </view>
         <view v-else-if="showConfirmButton || showCancelButton" class="dd-dialog__footer" :class="footerClass">
           <template v-if="usePill">
-            <view v-if="showCancelButton" class="dd-dialog__pill dd-dialog__pill--cancel" :style="cancelStyle" @click="onCancel">
+            <view v-if="showCancelButton" class="dd-dialog__pill dd-dialog__pill--cancel" hover-class="dd-dialog__pill--press" :style="cancelStyle" @click="onCancel">
               <text class="dd-dialog__pill-text">{{ cancelButtonText }}</text>
             </view>
-            <view v-if="showConfirmButton" class="dd-dialog__pill dd-dialog__pill--confirm" :style="confirmStyle" @click="onConfirm">
+            <view v-if="showConfirmButton" class="dd-dialog__pill dd-dialog__pill--confirm" hover-class="dd-dialog__pill--press" :style="confirmStyle" @click="onConfirm">
               <text class="dd-dialog__pill-text dd-dialog__pill-text--confirm">{{ confirmButtonText }}</text>
             </view>
           </template>
           <template v-else>
-            <view v-if="showCancelButton" class="dd-dialog__btn dd-dialog__btn--cancel" @click="onCancel">
+            <view v-if="showCancelButton" class="dd-dialog__btn dd-dialog__btn--cancel" hover-class="dd-dialog__btn--press" @click="onCancel">
               <text class="dd-dialog__btn-text" :style="cancelStyle">{{ cancelButtonText }}</text>
             </view>
-            <view v-if="showConfirmButton" class="dd-dialog__btn dd-dialog__btn--confirm" @click="onConfirm">
+            <view v-if="showConfirmButton" class="dd-dialog__btn dd-dialog__btn--confirm" hover-class="dd-dialog__btn--press" @click="onConfirm">
               <text class="dd-dialog__btn-text" :style="confirmStyle">{{ confirmButtonText }}</text>
             </view>
           </template>
@@ -130,7 +130,7 @@ interface Props {
   theme?: 'default' | 'round-button'
   /** 展示位置：center 居中卡片（默认）/ bottom 底部上滑面板（吸收自 dd-modal bottom-sheet） */
   placement?: 'center' | 'bottom'
-  /** 语义图标：设置后卡片转为告警式（图标圆 + 胶囊按钮），吸收自 dd-alert */
+  /** 语义图标：设置后卡片转为告警式（语义图标 + 胶囊按钮），吸收自 dd-alert */
   iconType?: IconType
   /** 是否显示右上角关闭按钮（默认 false，保持原 dd-dialog 视觉） */
   showClose?: boolean
@@ -186,9 +186,9 @@ const widthValue = computed(() =>
 const iconName = computed(() => {
   const map: Record<Exclude<IconType, ''>, string> = {
     info: 'info',
-    success: 'success',
+    success: 'checked',
     warning: 'warning',
-    error: 'fail',
+    error: 'clear',
     confirm: 'question',
   }
   return props.iconType ? map[props.iconType] : ''
@@ -302,7 +302,7 @@ onUnmounted(() => {
       visibility: visible;
     }
 
-    /* 告警式卡片（吸收自 dd-alert）：图标圆 + 居中排布 */
+    /* 告警式卡片（吸收自 dd-alert）：语义图标 + 居中排布 */
     &--alert {
       display: flex;
       flex-direction: column;
@@ -319,48 +319,44 @@ onUnmounted(() => {
         padding: $dd-space-2 0 0;
         width: 100%;
       }
+
+      .dd-dialog__slot-footer {
+        width: 100%;
+      }
     }
   }
 
-  /* 语义图标圆 */
+  /* 语义图标：直接用字形自带的实心圆（info / checked / warning / clear / question），
+     按语义 400 色着色；不再叠 112rpx 渐变圆盘（圆套圆） */
   &__icon {
-    width: 112rpx;
-    height: 112rpx;
-    border-radius: 50%;
     @include dd-flex-center;
     margin-bottom: $dd-space-3;
     flex-shrink: 0;
 
+    /* dd-icon 默认内联 color: inherit，字形颜色要在父级这里设 */
     &--info {
-      background: var(--dd-gradient-accent, #{$dd-gradient-accent});
-      box-shadow: 0 0 40rpx rgba($dd-accent-500, 0.4);
+      color: var(--dd-info-400, #{$dd-info-400});
     }
 
     &--success {
-      background: var(--dd-gradient-success, #{$dd-gradient-success});
-      box-shadow: 0 0 40rpx rgba($dd-success-500, 0.4);
+      color: var(--dd-success-400, #{$dd-success-400});
     }
 
     &--warning {
-      background: var(--dd-gradient-warning, #{$dd-gradient-warning});
-      box-shadow: 0 0 40rpx rgba($dd-warning-500, 0.4);
+      color: var(--dd-warning-400, #{$dd-warning-400});
     }
 
     &--error {
-      background: var(--dd-gradient-error, #{$dd-gradient-error});
-      box-shadow: 0 0 40rpx rgba($dd-error-500, 0.4);
+      color: var(--dd-error-400, #{$dd-error-400});
     }
 
     &--confirm {
-      background: var(--dd-gradient-primary-wide, #{$dd-gradient-primary-wide});
-      @include dd-glow(gold);
+      color: var(--dd-primary-400, #{$dd-primary-400});
     }
   }
 
   &__icon-text {
-    color: $dd-color-white;
-    font-size: 56rpx;
-    font-weight: 600;
+    font-size: 112rpx;
     line-height: 1;
   }
 
@@ -385,14 +381,18 @@ onUnmounted(() => {
   &__close {
     position: absolute;
     top: 50%;
-    right: $dd-space-5;
+    right: $dd-space-4;
     transform: translateY(-50%);
-    width: 56rpx;
-    height: 56rpx;
+    width: 88rpx;
+    height: 88rpx;
     border-radius: $dd-radius-full;
     @include dd-flex-center;
     color: var(--dd-text-tertiary, #{$dd-text-tertiary});
     font-size: 36rpx;
+
+    &--press {
+      background: var(--dd-interactive-hover, #{$dd-interactive-hover});
+    }
   }
 
   &__body {
@@ -438,6 +438,8 @@ onUnmounted(() => {
       display: flex;
       gap: $dd-space-3;
       margin-top: $dd-space-5;
+      /* 卡片 align-items:center，不设宽会被压成内容宽 → 胶囊塌陷 */
+      width: 100%;
 
       .dd-dialog__pill {
         flex: 1;
@@ -455,6 +457,10 @@ onUnmounted(() => {
       border-right: 1px solid var(--dd-border-subtle, #{$dd-border-subtle});
     }
 
+    &--press {
+      background: var(--dd-interactive-hover, #{$dd-interactive-hover});
+    }
+
     /* 确认按钮文字默认主色；confirmColor 传入时走内联样式覆盖 */
     &--confirm .dd-dialog__btn-text {
       color: var(--dd-primary, #{$dd-primary});
@@ -469,16 +475,22 @@ onUnmounted(() => {
 
   &__pill {
     height: 80rpx;
+    padding: 0 $dd-space-4;
     border-radius: $dd-radius-full;
     @include dd-flex-center;
     @include dd-transition(background 0.2s ease);
 
     &--cancel {
-      background: var(--dd-surface-container, #{$dd-surface-container});
+      background: var(--dd-surface-container-high, #{$dd-surface-container-high});
+      box-shadow: inset 0 0 0 1px var(--dd-border-strong, #{$dd-border-strong});
     }
 
     &--confirm {
-      background: var(--dd-primary, #{$dd-primary});
+      background: var(--dd-gradient-primary, #{$dd-gradient-primary});
+    }
+
+    &--press {
+      opacity: 0.85;
     }
   }
 
@@ -488,7 +500,7 @@ onUnmounted(() => {
     color: var(--dd-text-secondary, #{$dd-text-secondary});
 
     &--confirm {
-      color: $dd-color-white;
+      color: var(--dd-primary-contrast, #{$dd-primary-contrast});
     }
   }
 

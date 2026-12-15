@@ -215,5 +215,14 @@ export type { PayChannel } from './components/dd-pay-sheet/pay-sheet'
 // 订单列表条目类型（dd-order-list 配套）
 export type { DdOrderItem, DdOrderLine } from './components/dd-order-list/order-list'
 
+// 周视图排班类型（dd-week-grid 配套）
+export type {
+  WeekDay,
+  WeekShift,
+  WeekTemplate,
+  WeekDefaultShift,
+  WeekTimeRange,
+} from './components/dd-week-grid/week-grid'
+
 // 图标元数据（供 demo/文档消费，与 dd-icon.vue 内 SCSS &-- 规则保持一致）
 export { iconNames, iconGroups, iconLabels } from './components/dd-icon/dd-icon.vue'

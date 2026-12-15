@@ -1,5 +1,7 @@
 <template>
+  <!-- #ifndef H5 -->
   <wxs module="handler" src="./handler.wxs" />
+  <!-- #endif -->
   <view :id="attrs.id" :class="'_block _'+name+' '+attrs.class" :style="attrs.style">
     <block v-for="(n, i) in childs" v-bind:key="i">
       <!-- 图片 -->
@@ -71,7 +73,12 @@
       <!-- insert -->
       <!-- 富文本 -->
       <!-- #ifdef H5 || ((MP-WEIXIN || MP-QQ || APP-PLUS || MP-360) && VUE2) -->
+      <!-- #ifdef H5 -->
+      <rich-text v-else-if="!n.c&&!isInline(n.name, n.attrs.style)" :id="n.attrs.id" :style="n.f" :user-select="opts[4]" :nodes="[n]" />
+      <!-- #endif -->
+      <!-- #ifndef H5 -->
       <rich-text v-else-if="!n.c&&!handler.isInline(n.name, n.attrs.style)" :id="n.attrs.id" :style="n.f" :user-select="opts[4]" :nodes="[n]" />
+      <!-- #endif -->
       <!-- #endif -->
       <!-- #ifndef H5 || ((MP-WEIXIN || MP-QQ || APP-PLUS || MP-360) && VUE2) -->
       <rich-text v-else-if="!n.c" :id="n.attrs.id" :style="'display:inline;'+n.f" :preview="false" :selectable="opts[4]" :user-select="opts[4]" :nodes="[n]" />
@@ -86,6 +93,24 @@
 </template>
 <script>
 import node from './node'
+// 行内标签列表（H5 端模板中不能调用 wxs，改为普通 JS 实现，与 handler.wxs 保持一致）
+const inlineTags = {
+  abbr: true,
+  b: true,
+  big: true,
+  code: true,
+  del: true,
+  em: true,
+  i: true,
+  ins: true,
+  label: true,
+  q: true,
+  small: true,
+  span: true,
+  strong: true,
+  sub: true,
+  sup: true
+}
 export default {
   name: 'node',
   options: {
@@ -158,6 +183,15 @@ export default {
     // #ifdef MP-WEIXIN
     toJSON () { return this },
     // #endif
+    /**
+     * @description 判断是否为行内标签（H5 端使用）
+     * @param {String} tagName
+     * @param {String} style
+     * @return {Boolean}
+     */
+    isInline (tagName, style) {
+      return inlineTags[tagName] || (style || '').indexOf('display:inline') !== -1
+    },
     /**
      * @description 规范化链接地址
      * @param {any} href

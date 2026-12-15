@@ -21,8 +21,8 @@
         <dd-icon v-if="icon" :name="icon" class="dd-cell__icon-text" />
       </slot>
     </view>
-    <view v-if="requiredState" class="dd-cell__required"><text>*</text></view>
     <view class="dd-cell__content">
+      <view v-if="requiredState" class="dd-cell__required"><text>*</text></view>
       <view v-if="title || $slots.title" class="dd-cell__title" :style="titleStyle">
         <slot name="title">{{ title }}</slot>
       </view>
@@ -201,9 +201,12 @@ function handleClick(e: Event) {
   }
 
   &__required {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    margin-right: 4rpx;
     color: var(--dd-error, #{$dd-error});
     font-size: 1em;
-    margin-right: 4rpx;
     line-height: inherit;
     text {
       line-height: 1;
@@ -211,6 +214,7 @@ function handleClick(e: Event) {
   }
 
   &__content {
+    position: relative;
     flex: 1;
     min-width: 0;
     display: flex;

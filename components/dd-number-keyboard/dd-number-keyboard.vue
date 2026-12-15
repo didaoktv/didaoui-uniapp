@@ -32,9 +32,9 @@
 				@tap="backspaceTap"
 			>
 				<dd-icon
-				name="backspace"
-				size="28"
-			></dd-icon>
+					name="delete"
+					size="28"
+				></dd-icon>
 			</view>
 		</view>
 	</view>

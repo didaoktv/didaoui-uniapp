@@ -112,6 +112,8 @@ function onClose() {
 
   &__text {
     // 两份文本同宽，translateX(-50%) 恰好一份，滚动无缝
+    // uni-app H5 的 uni-text 默认 white-space: pre-line 会覆盖父级继承的 nowrap，必须显式声明
+    white-space: nowrap;
     padding-right: $dd-space-6;
   }
 

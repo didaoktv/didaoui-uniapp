@@ -4,7 +4,7 @@
     :class="[`dd-champ--${variant}`, `dd-champ--rank${rank}`]"
     @click="onClick"
   >
-    <!-- PODIUM: 居中列, 头像按 rank 缩放, rank1 带弹跳奖章 -->
+    <!-- PODIUM: 居中列，头像按名次缩放，底部台阶显示名次 -->
     <template v-if="variant === 'podium'">
       <view v-if="rank === 1" class="dd-champ__crown"><dd-icon name="medal" /></view>
       <view class="dd-champ__avatar" :style="avatarStyle">
@@ -13,14 +13,14 @@
       </view>
       <text class="dd-champ__name">{{ name }}</text>
       <text class="dd-champ__score">{{ score }}</text>
-      <view class="dd-champ__rank-badge">
-        <text class="dd-champ__rank-num">{{ rank }}</text>
+      <view class="dd-champ__stand">
+        <text class="dd-champ__stand-num">{{ rank }}</text>
       </view>
     </template>
 
-    <!-- HORIZONTAL: 行式, 排名号+头像+名字+分数 -->
+    <!-- HORIZONTAL: 行式，名次号+头像+名字+分数 -->
     <template v-else-if="variant === 'horizontal'">
-      <text class="dd-champ__rank-inline">{{ rank }}</text>
+      <text class="dd-champ__rank">{{ rank }}</text>
       <view class="dd-champ__avatar dd-champ__avatar--sm" :style="avatarStyle">
         <image v-if="avatar" class="dd-champ__avatar-img" :src="avatar" mode="aspectFill" />
         <text v-else class="dd-champ__avatar-text">{{ initial }}</text>
@@ -29,11 +29,9 @@
       <text class="dd-champ__score dd-champ__score--inline">{{ score }}</text>
     </template>
 
-    <!-- LIST: 无边框行, 小排名徽标+头像+名字+右对齐分数 -->
+    <!-- LIST: 无边框行，分数右对齐 -->
     <template v-else>
-      <view class="dd-champ__rank-badge dd-champ__rank-badge--sm">
-        <text class="dd-champ__rank-num">{{ rank }}</text>
-      </view>
+      <text class="dd-champ__rank">{{ rank }}</text>
       <view class="dd-champ__avatar dd-champ__avatar--sm" :style="avatarStyle">
         <image v-if="avatar" class="dd-champ__avatar-img" :src="avatar" mode="aspectFill" />
         <text v-else class="dd-champ__avatar-text">{{ initial }}</text>
@@ -66,12 +64,11 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{ (e: 'click', val: { rank: number }): void }>()
 
-// podium 头像尺寸: rank1=72, rank2=60, rank3=52
-const podiumSizeMap: Record<number, number> = { 1: 144, 2: 120, 3: 104 }
+// podium 头像尺寸（rpx）: rank1 128 / rank2 104 / rank3 88
+const podiumSizeMap: Record<number, number> = { 1: 128, 2: 104, 3: 88 }
 
-// 奖牌色（头像描边/发光/徽标渐变/分数）由 SCSS 按 rank 修饰符取 token
 const avatarStyle = computed(() => {
-  const size = props.variant === 'podium' ? (podiumSizeMap[props.rank] || 144) : 80
+  const size = props.variant === 'podium' ? (podiumSizeMap[props.rank] || 128) : 80
   return {
     width: `${size}rpx`,
     height: `${size}rpx`,
@@ -96,44 +93,45 @@ function onClick() {
   box-sizing: border-box;
 }
 
-// === PODIUM ===
-.dd-champ--podium {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $dd-space-2;
-  position: relative;
-  padding: $dd-space-4 $dd-space-2;
+// === 名次数字：前三用奖牌色，其余弱化（参考抖音热榜：大号数字 + 单一强调色） ===
+.dd-champ__rank {
+  flex-shrink: 0;
+  min-width: $dd-size-icon-lg;
+  text-align: center;
+  font-size: $dd-font-size-h4;
+  font-weight: 600;
+  line-height: $dd-line-height-h4;
+  color: var(--dd-text-tertiary, #{$dd-text-tertiary});
+  @include dd-num-tabular;
 }
 
-.dd-champ__crown {
-  font-size: 56rpx;
-  line-height: 1;
+.dd-champ--rank1 .dd-champ__rank,
+.dd-champ--rank1 .dd-champ__stand-num {
   color: var(--dd-medal-gold, #{$dd-medal-gold});
-  animation: dd-champ-bounce 1.6s ease-in-out infinite;
+}
+.dd-champ--rank2 .dd-champ__rank,
+.dd-champ--rank2 .dd-champ__stand-num {
+  color: var(--dd-medal-silver, #{$dd-medal-silver});
+}
+.dd-champ--rank3 .dd-champ__rank,
+.dd-champ--rank3 .dd-champ__stand-num {
+  color: var(--dd-medal-bronze, #{$dd-medal-bronze});
 }
 
-@keyframes dd-champ-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12rpx); }
-}
-
+// === 头像：默认中性描边，前三名套奖牌色 ===
 .dd-champ__avatar {
-  border-radius: 50%;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
   overflow: hidden;
-  border-width: 6rpx;
-  border-style: solid;
-  border-color: var(--dd-medal-gold, #{$dd-medal-gold});
-  box-shadow: 0 0 40rpx rgba($dd-medal-gold, 0.4);
+  border: 4rpx solid var(--dd-border-default, #{$dd-border-default});
   background: var(--dd-surface-container-high, #{$dd-surface-container-high});
   box-sizing: border-box;
 
   &--sm {
-    border-width: $dd-space-1;
+    border-width: 2rpx;
   }
 }
 
@@ -145,12 +143,25 @@ function onClick() {
 .dd-champ__avatar-text {
   font-size: $dd-font-size-h3;
   font-weight: 600;
-  color: $dd-color-white;
+  line-height: 1;
+  color: var(--dd-text-primary, #{$dd-text-primary});
 }
 
+.dd-champ--rank1 .dd-champ__avatar {
+  border-color: var(--dd-medal-gold, #{$dd-medal-gold});
+}
+.dd-champ--rank2 .dd-champ__avatar {
+  border-color: var(--dd-medal-silver, #{$dd-medal-silver});
+}
+.dd-champ--rank3 .dd-champ__avatar {
+  border-color: var(--dd-medal-bronze, #{$dd-medal-bronze});
+}
+
+// === 文本 ===
 .dd-champ__name {
   font-size: $dd-font-size-body;
   font-weight: 600;
+  line-height: $dd-line-height-body;
   color: var(--dd-text-primary, #{$dd-text-primary});
   @include dd-ellipsis(1);
 
@@ -163,7 +174,10 @@ function onClick() {
 
 .dd-champ__score {
   font-size: $dd-font-size-caption;
-  color: var(--dd-primary-400, #{$dd-primary-400});
+  font-weight: 500;
+  line-height: $dd-line-height-caption;
+  color: var(--dd-text-secondary, #{$dd-text-secondary});
+  @include dd-num-tabular;
 
   &--inline {
     flex-shrink: 0;
@@ -176,91 +190,52 @@ function onClick() {
   }
 }
 
-// === 奖牌色：默认金（rank ≥4 沿用金），rank2/3 覆写银/铜 ===
-.dd-champ--rank1 .dd-champ__score {
+// === PODIUM ===
+.dd-champ--podium {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $dd-space-1;
+  padding: $dd-space-3 $dd-space-2 $dd-space-2;
+
+  .dd-champ__score {
+    font-size: $dd-font-size-h4;
+    font-weight: 600;
+    line-height: $dd-line-height-h4;
+    color: var(--dd-text-primary, #{$dd-text-primary});
+  }
+}
+
+.dd-champ__crown {
+  font-size: $dd-size-icon-md;
+  line-height: 1;
   color: var(--dd-medal-gold, #{$dd-medal-gold});
 }
-.dd-champ--rank2 .dd-champ__score {
-  color: var(--dd-medal-silver, #{$dd-medal-silver});
-}
-.dd-champ--rank3 .dd-champ__score {
-  color: var(--dd-medal-bronze, #{$dd-medal-bronze});
-}
 
-.dd-champ--rank1 .dd-champ__rank-badge {
-  background: linear-gradient(
-    135deg,
-    var(--dd-medal-gold, #{$dd-medal-gold}) 0%,
-    var(--dd-medal-gold-deep, #{$dd-medal-gold-deep}) 100%
-  );
-}
-.dd-champ--rank2 {
-  .dd-champ__avatar {
-    border-color: var(--dd-medal-silver, #{$dd-medal-silver});
-    box-shadow: 0 0 32rpx rgba($dd-medal-silver, 0.4);
-  }
-  .dd-champ__rank-badge {
-    background: linear-gradient(
-      135deg,
-      var(--dd-medal-silver, #{$dd-medal-silver}) 0%,
-      var(--dd-medal-silver-deep, #{$dd-medal-silver-deep}) 100%
-    );
-  }
-}
-.dd-champ--rank3 {
-  .dd-champ__avatar {
-    border-color: var(--dd-medal-bronze, #{$dd-medal-bronze});
-    box-shadow: 0 0 24rpx rgba($dd-medal-bronze, 0.4);
-  }
-  .dd-champ__rank-badge {
-    background: linear-gradient(
-      135deg,
-      var(--dd-medal-bronze, #{$dd-medal-bronze}) 0%,
-      var(--dd-medal-bronze-deep, #{$dd-medal-bronze-deep}) 100%
-    );
-  }
-}
-
-.dd-champ__rank-badge {
-  position: absolute;
-  bottom: -$dd-space-1;
-  right: 50%;
-  transform: translateX(50%);
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 50%;
+.dd-champ__stand {
+  align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    135deg,
-    var(--dd-medal-gold, #{$dd-medal-gold}) 0%,
-    var(--dd-medal-gold-deep, #{$dd-medal-gold-deep}) 100%
-  );
-
-  &--sm {
-    position: static;
-    transform: none;
-    width: $dd-size-icon-lg;
-    height: $dd-size-icon-lg;
-    flex-shrink: 0;
-  }
+  height: $dd-space-5;
+  margin-top: $dd-space-1;
+  border-radius: $dd-radius-md;
+  background: var(--dd-surface-container-high, #{$dd-surface-container-high});
 }
 
-.dd-champ__rank-num {
-  font-size: $dd-font-size-caption;
-  font-weight: 600;
-  color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-  line-height: 1;
+.dd-champ--podium.dd-champ--rank1 .dd-champ__stand {
+  height: $dd-space-7;
+}
+.dd-champ--podium.dd-champ--rank2 .dd-champ__stand {
+  height: $dd-space-6;
 }
 
-.dd-champ__rank-inline {
+.dd-champ__stand-num {
   font-size: $dd-font-size-h3;
   font-weight: 600;
-  color: var(--dd-medal-gold, #{$dd-medal-gold});
-  flex-shrink: 0;
-  width: $dd-size-icon-lg;
-  text-align: center;
+  line-height: 1;
+  color: var(--dd-text-tertiary, #{$dd-text-tertiary});
+  @include dd-num-tabular;
 }
 
 // === HORIZONTAL ===
@@ -269,10 +244,15 @@ function onClick() {
   flex-direction: row;
   align-items: center;
   gap: $dd-space-2;
-  background: var(--dd-bg-elevated, #{$dd-bg-elevated});
+  padding: $dd-space-3 $dd-space-4;
   border: 1px solid var(--dd-border-default, #{$dd-border-default});
   border-radius: $dd-radius-lg;
-  padding: $dd-space-3 $dd-space-4;
+  background: var(--dd-bg-elevated, #{$dd-bg-elevated});
+  @include dd-transition(background-color 0.2s ease);
+
+  &:active {
+    background: var(--dd-surface-hover, #{$dd-surface-hover});
+  }
 }
 
 // === LIST ===
@@ -281,8 +261,12 @@ function onClick() {
   flex-direction: row;
   align-items: center;
   gap: $dd-space-2;
-  background: var(--dd-bg-elevated, #{$dd-bg-elevated});
-  border-bottom: 1px solid var(--dd-border-default, #{$dd-border-default});
-  padding: $dd-space-3 $dd-space-4;
+  padding: $dd-space-3 $dd-space-2;
+  @include dd-hairline-bottom;
+  @include dd-transition(background-color 0.2s ease);
+
+  &:active {
+    background: var(--dd-surface-hover, #{$dd-surface-hover});
+  }
 }
 </style>

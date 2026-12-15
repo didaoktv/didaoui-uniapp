@@ -1,5 +1,5 @@
 <template>
-  <view class="dd-markdown" :class="theme">
+  <view class="dd-markdown">
     <dd-parse
       :content="parsedContent"
       :previewImg="previewImg"
@@ -31,8 +31,6 @@ interface Props {
   domain?: string
   // 是否显示代码块行号
   showLineNumber?: boolean
-  // 主题样式 'light' | 'dark'
-  theme?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -41,7 +39,6 @@ const props = withDefaults(defineProps<Props>(), {
   copyLink: true,
   domain: '',
   showLineNumber: false,
-  theme: 'light',
 })
 
 const emit = defineEmits<{
@@ -76,9 +73,6 @@ function parseMarkdown(content: string) {
   // 处理代码块
   parsed = handleCodeBlock(parsed)
 
-  // 应用主题样式
-  parsed = applyTheme(parsed)
-
   parsedContent.value = parsed
 }
 
@@ -107,12 +101,6 @@ function handleCodeBlock(html: string) {
   })
 }
 
-// 应用主题样式
-function applyTheme(html: string) {
-  // 可以根据theme属性添加不同的样式类
-  return html
-}
-
 function emitLoad(event: any) {
   emit('load', event)
 }
@@ -137,7 +125,7 @@ function emitError(event: any) {
   emit('error', event)
 }
 
-defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
+defineExpose({ parsedContent, parseMarkdown, handleCodeBlock })
 </script>
 
 <style lang="scss" scoped>
@@ -275,7 +263,7 @@ defineExpose({ parsedContent, parseMarkdown, handleCodeBlock, applyTheme })
     }
     
     tr:nth-child(2n) {
-      background-color: var(--dd-neutral-50, #{$dd-neutral-50});
+      background-color: var(--dd-surface-container-low, #{$dd-surface-container-low});
     }
   }
   

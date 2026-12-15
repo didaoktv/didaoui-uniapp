@@ -18,7 +18,7 @@
     </slot>
 
     <slot v-if="showButton && buttonTextComputed" name="button">
-      <view class="dd-empty-state__btn" @click="onAction">
+      <view class="dd-empty-state__btn" hover-class="dd-empty-state__btn--press" @click="onAction">
         <text class="dd-empty-state__btn-text">{{ buttonTextComputed }}</text>
       </view>
     </slot>
@@ -36,7 +36,7 @@ type EmptyStatus = '' | 'success' | 'error' | 'warning' | 'info'
 
 interface Props {
   type?: EmptyType
-  /** 结果态（吸收自 dd-result）：设置后渲染语义色图标圆，替代 emoji */
+  /** 结果态（吸收自 dd-result）：设置后渲染语义色图标，替代默认图标 */
   status?: EmptyStatus
   icon?: string
   title?: string
@@ -79,8 +79,8 @@ const buttonTextMap: Record<EmptyType, string> = {
 
 const statusIconMap: Record<Exclude<EmptyStatus, ''>, string> = {
   success: 'checked',
-  error: 'close',
-  warning: 'question-o',
+  error: 'clear',
+  warning: 'warning',
   info: 'info',
 }
 
@@ -108,95 +108,89 @@ function onAction() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: $dd-space-8 $dd-space-6;
+  padding: $dd-space-8 $dd-space-4;
   text-align: center;
 
+  /* 图标舞台：圆形托底把异形字形（实心圆 / 线性）拉回同一视觉重量 */
   &__icon {
+    @include dd-flex-center;
+    width: 160rpx;
+    height: 160rpx; // size-exempt 图标托底尺寸（与 width 等宽圆形），非控件高度档位
     margin-bottom: $dd-space-4;
-    font-size: 120rpx;
+    border-radius: 50%;
+    background: var(--dd-surface-container-high, #{$dd-surface-container-high});
+    color: var(--dd-text-secondary, #{$dd-text-secondary});
     line-height: 1;
   }
 
   &__emoji {
-    animation: dd-empty-float 3s ease-in-out infinite;
+    font-size: 80rpx;
+    line-height: 1;
   }
 
-  /* 结果态语义图标圆（吸收自 dd-result） */
+  /* 结果态：同 dd-dialog 的语义 400 色实心字形（不套底圆） */
   &__status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 128rpx;
-    height: 128rpx;
-    border-radius: 50%;
+    @include dd-flex-center;
     margin-bottom: $dd-space-4;
     line-height: 1;
 
     &--success {
-      color: var(--dd-success, #{$dd-success});
-      background: rgba($dd-success, 0.15);
+      color: var(--dd-success-400, #{$dd-success-400});
     }
 
     &--error {
-      color: var(--dd-error, #{$dd-error});
-      background: rgba($dd-error, 0.15);
+      color: var(--dd-error-400, #{$dd-error-400});
     }
 
     &--warning {
-      color: var(--dd-warning, #{$dd-warning});
-      background: rgba($dd-warning, 0.15);
+      color: var(--dd-warning-400, #{$dd-warning-400});
     }
 
     &--info {
-      color: var(--dd-info, #{$dd-info});
-      background: rgba($dd-info, 0.15);
+      color: var(--dd-info-400, #{$dd-info-400});
     }
   }
 
   &__status-glyph {
-    font-size: 72rpx;
+    font-size: 112rpx;
     line-height: 1;
   }
 
   &__title {
-    font-size: $dd-font-size-h3;
-    font-weight: $dd-font-weight-h3;
+    font-size: $dd-font-size-h4;
+    font-weight: $dd-font-weight-h4;
     color: var(--dd-text-primary, #{$dd-text-primary});
-    line-height: $dd-line-height-h3;
+    line-height: $dd-line-height-h4;
   }
 
   &__desc {
-    margin-top: $dd-space-2;
+    margin-top: $dd-space-1;
     font-size: $dd-font-size-body;
-    color: var(--dd-text-tertiary, #{$dd-text-tertiary});
-    line-height: $dd-line-height-caption;
+    color: var(--dd-text-secondary, #{$dd-text-secondary});
+    line-height: $dd-line-height-body;
     max-width: 560rpx;
   }
 
   &__btn {
-    margin-top: $dd-space-5;
-    padding: 0 $dd-space-5;
-    height: $dd-size-control-md;
+    margin-top: $dd-space-4;
+    padding: 0 $dd-space-4;
+    height: $dd-size-control-compact;
     border-radius: $dd-radius-full;
-    background: var(--dd-gradient-primary, #{$dd-gradient-primary});
+    background: var(--dd-primary, #{$dd-primary});
     @include dd-flex-center;
-    box-shadow: var(--dd-shadow-glow-gold-md, #{$dd-shadow-glow-gold-md});
+    @include dd-transition(opacity 0.15s);
+  }
+
+  &__btn--press {
+    opacity: 0.8;
   }
 
   &__btn-text {
     font-size: $dd-font-size-body;
-    font-weight: $dd-font-weight-body;
+    font-weight: $dd-font-weight-lead;
     color: var(--dd-primary-contrast, #{$dd-primary-contrast});
-  }
-}
-
-@keyframes dd-empty-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-16rpx);
+    line-height: 1;
+    white-space: nowrap;
   }
 }
 </style>

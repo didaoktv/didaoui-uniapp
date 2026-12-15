@@ -29,11 +29,11 @@
         variant="text"
       />
     </view>
-    <view class="dd-cascader__box">
+    <view class="dd-cascader__box" :style="{ height: boxHeight }">
       <view
         class="dd-cascader__cols"
         :class="{ 'dd-cascader__cols--change': isChange }"
-        :style="{ transform: optionsCols == 2 && isChange ? 'translateX(-33.3333333%)' : '' }"
+        :style="{ transform: colsTransform }"
       >
         <template v-for="(levelData, levelIndex) in levelList" :key="levelIndex">
           <view
@@ -48,12 +48,18 @@
                     v-for="(item, index) in levelData"
                     :key="index"
                     :title="item[labelKey]"
+                    clickable
+                    :title-style="
+                      selectedValueIndexs[levelIndex] === index
+                        ? 'color: var(--dd-primary-400); font-weight: 600'
+                        : ''
+                    "
                     @click="levelChange(levelIndex, index)"
                   >
                     <template #right-icon>
                       <dd-icon
                         v-if="selectedValueIndexs[levelIndex] === index"
-                        size="17"
+                        size="16"
                         name="checked"
                         class="dd-cascader__check"
                       />
@@ -176,6 +182,28 @@ watch(
 )
 
 const isChange = computed(() => tabsIndex.value > 1)
+
+// ponytail: 硬编码 dd-cell md 行高 = 48rpx 行高 + 上下各 24rpx padding = 96rpx，pane 上下各 8rpx；
+// dd-cell 行高改了要同步这里，或升级为 uni.createSelectorQuery 实测
+const CELL_HEIGHT = 96
+const PANE_PADDING = 16
+const MAX_BOX_HEIGHT = 800
+
+/** 按可见列里最长一列算高度，列表短时不再留一块空白 */
+const boxHeight = computed(() => {
+  const visible = levelList.value.filter(
+    (_, index) => props.optionsCols == 2 || index === tabsIndex.value,
+  )
+  const rows = Math.max(0, ...visible.map((list) => list.length))
+  const height = Math.max(CELL_HEIGHT, Math.min(MAX_BOX_HEIGHT, rows * CELL_HEIGHT + PANE_PADDING))
+  return `${height}rpx`
+})
+
+/** 2 列模式上层级 > 1 时左移，偏移量随层级推进（原写法写死 -33.33%） */
+const colsTransform = computed(() => {
+  if (props.optionsCols != 2 || !isChange.value) return ''
+  return `translateX(-${(tabsIndex.value - 1) * 33.3333333}%)`
+})
 
 const genTabsList = computed(() => {
   const tabsList: { name: string }[] = [{ name: '请选择' }]
@@ -342,22 +370,51 @@ function toFatherIndex(index: number) {
 
 .dd-cascader {
   &__head {
-    padding-top: 20rpx;
-    margin-bottom: 10rpx;
+    // 右侧留出关闭图标（56rpx + 16rpx 边距）的位置，避免长路径压到图标
+    padding: $dd-space-4 $dd-space-7 0 $dd-space-4;
+    margin-bottom: $dd-space-2;
+
+    // 未选中的路径用三级文字色在弹层底上几乎看不见，提到次级文字色
+    :deep(.dd-seg--text .dd-seg-text__item) {
+      color: var(--dd-text-secondary, #{$dd-text-secondary});
+    }
+
+    :deep(.dd-seg--text .dd-seg-text__item--active) {
+      color: var(--dd-primary-400, #{$dd-primary-400});
+    }
 
     &--column {
-      padding: 30rpx 20rpx 10rpx 20rpx;
+      padding: $dd-space-4 $dd-space-7 $dd-space-2 $dd-space-4;
+
+      // 步骤头只做路径导航，dd-step 默认的 32rpx 下留白压到 16rpx
+      :deep(.dd-step__content--vertical) {
+        padding-bottom: $dd-space-2;
+      }
+
+      :deep(.dd-step__line--vertical) {
+        min-height: $dd-space-1;
+      }
+
+      // 金色圆点上白字对比度太低，换成品牌深色；当前级标题也提亮，和已完成级区分开
+      :deep(.dd-step--vertical) {
+        --dd-step-circle-fg: var(--dd-primary-contrast, #{$dd-primary-contrast});
+      }
+
+      :deep(.dd-step--process .dd-step__title) {
+        color: var(--dd-primary-400, #{$dd-primary-400});
+        font-weight: 600;
+      }
     }
   }
 
   &__step-item {
-    padding: 10rpx 0;
+    padding: $dd-space-1 0;
   }
 
   &__box {
     width: 100%;
     overflow: hidden;
-    height: 800rpx;
+    transition: height 0.24s ease;
   }
 
   &__cols {
@@ -369,14 +426,17 @@ function toFatherIndex(index: number) {
   }
 
   &__col {
-    height: 800rpx;
+    flex-shrink: 0;
+    height: 100%;
   }
 
   &__pane {
     height: 100%;
-    padding: 10rpx;
+    padding: $dd-space-1;
     box-sizing: border-box;
-    background-color: var(--dd-bg-section, #{$dd-bg-section});
+    border-radius: $dd-radius-lg;
+    overflow: hidden;
+    background-color: var(--dd-bg-card, #{$dd-bg-card});
   }
 
   &__check {
